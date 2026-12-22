@@ -879,7 +879,7 @@ After truncation, any duplicate records are discarded. Duplicate records will oc
 
 Sorting allows you to order the deduplicated set of records to present them in a consistent and meaningful way.
 
-Sorting is by raw or effort-weighted score, depending on the value of `--weight`.
+Sorting is by raw or effort-weighted percentage, depending on the value of `--weight`.
 
 ##### Syntax
 

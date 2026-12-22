@@ -159,10 +159,7 @@ impl Record {
             })
         }
 
-        let (unigram_denominator, bigram_denominator, trigram_denominator) = match weight {
-            Weight::Effort => (self.uf_sum_ew, self.bf_sum_ew, self.tf_sum_ew),
-            Weight::Raw => (self.uf_sum, self.bf_sum, self.tf_sum),
-        };
+        let (unigram_denominator, bigram_denominator, trigram_denominator) = self.totals(weight);
         let mut symbol_table = HashMap::with_capacity(
             self.unigram_measurements.len()
                 + self.bigram_measurements.len()
@@ -267,6 +264,16 @@ impl Record {
         }
     }
 
+    pub fn perc(&self, metric: Metric, weight: Weight) -> Option<f64> {
+        let (uf_sum, bf_sum, tf_sum) = self.totals(weight);
+        let total = match metric {
+            Metric::Unigram(_) => uf_sum,
+            Metric::Bigram(_) => bf_sum,
+            Metric::Trigram(_) => tf_sum,
+        };
+        calculate_perc(self.sum(metric, weight)?, total)
+    }
+
     pub fn sum(&self, metric: Metric, weight: Weight) -> Option<u64> {
         use Metric::*;
         match &metric {
@@ -282,6 +289,13 @@ impl Record {
                 .trigram_measurements
                 .get(metric)
                 .map(|measurement| measurement.sum_by_weight(weight)),
+        }
+    }
+
+    fn totals(&self, weight: Weight) -> (u64, u64, u64) {
+        match weight {
+            Weight::Effort => (self.uf_sum_ew, self.bf_sum_ew, self.tf_sum_ew),
+            Weight::Raw => (self.uf_sum, self.bf_sum, self.tf_sum),
         }
     }
 }
@@ -341,8 +355,9 @@ pub fn sort_records(records: &mut [Record], sort_rules: &[SortRule], weight: Wei
         use SortDirection::*;
         for sort_rule in sort_rules {
             let ordering = a
-                .sum(sort_rule.metric, weight)
-                .cmp(&b.sum(sort_rule.metric, weight));
+                .perc(sort_rule.metric, weight)
+                .partial_cmp(&b.perc(sort_rule.metric, weight))
+                .unwrap_or(Equal);
             let ordering = match sort_rule.sort_direction {
                 Ascending => ordering,
                 Descending => ordering.reverse(),
