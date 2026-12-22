@@ -1,0 +1,6 @@
+include = ["*.toml"]
+
+[formatting]
+array_auto_collapse = false
+array_auto_expand = false
+reorder_keys = true
