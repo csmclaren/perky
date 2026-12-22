@@ -476,10 +476,11 @@ pub fn write_record_text(
         write_index(writer, &format!("{} / {}", index, total))?;
         writeln!(writer)?;
     }
+    let (_, right, bottom, _) = crop_matrix(&record.key_table_matrix, |&b| b != 0);
     write_matrix(
         writer,
         &record.key_table_matrix,
-        Some(crop_matrix(&record.key_table_matrix, |b| is_printable(*b))),
+        Some((0, right, bottom, 0)),
         &unigram_table_normalized,
     )?;
     for metric in record.unigram_measurements.keys() {
