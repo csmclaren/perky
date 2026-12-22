@@ -58,16 +58,21 @@ all: build
 build: check dist docs
 
 .PHONY: check
-check: check-cargo-toml check-jq check-pandoc check-python check-rsync
+check: check-cargo check-cargo-toml check-jq check-pandoc check-rsync
+
+.PHONY: check-cargo
+check-cargo:
+	@command -v cargo >/dev/null 2>&1 || \
+		{ echo "Error: 'cargo' is not installed or not in PATH." >&2; exit 1; }
 
 .PHONY: check-cargo-toml
-check-cargo-toml: Cargo.toml toml-to-json.py | check-jq check-python
+check-cargo-toml: Cargo.toml | check-cargo check-jq
 	@set -eu; \
-	JSON=$$(python3 toml-to-json.py Cargo.toml); \
-	FOUND_NAME=$$(printf '%s' "$$JSON" | jq -er '.package.name'); \
-	FOUND_REPOSITORY_URL=$$(printf '%s' "$$JSON" | jq -er '.package.repository'); \
-	FOUND_VERSION=$$(printf '%s' "$$JSON" | jq -er '.package.version'); \
-	FOUND_RUST_VERSION=$$(printf '%s' "$$JSON" | jq -r '.package["rust-version"] // empty'); \
+	JSON=$$(cargo metadata --format-version 1 --no-deps); \
+	FOUND_NAME=$$(printf '%s' "$$JSON" | jq -er '.packages[0].name'); \
+	FOUND_REPOSITORY_URL=$$(printf '%s' "$$JSON" | jq -er '.packages[0].repository'); \
+	FOUND_VERSION=$$(printf '%s' "$$JSON" | jq -er '.packages[0].version'); \
+	FOUND_RUST_VERSION=$$(printf '%s' "$$JSON" | jq -r '.packages[0].rust_version // empty'); \
 	if [ "$$FOUND_NAME" != "$$NAME" ]; then \
 		echo "Error: package.name mismatch: expected='$$NAME' found='$$FOUND_NAME'" >&2; \
 		exit 1; \
@@ -94,13 +99,6 @@ check-jq:
 check-pandoc:
 	@command -v pandoc >/dev/null 2>&1 || \
 		{ echo "Error: 'pandoc' is not installed or not in PATH." >&2; exit 1; }
-
-.PHONY: check-python
-check-python:
-	@command -v python3 >/dev/null 2>&1 || \
-		{ echo "Error: 'python3' is not installed or not in PATH." >&2; exit 1; }
-	@python3 -c 'import sys; exit(0 if sys.version_info >= (3,11) else 1)' || \
-		{ echo "Error: Python 3.11 or higher is required." >&2; exit 1; }
 
 .PHONY: check-rsync
 check-rsync:
