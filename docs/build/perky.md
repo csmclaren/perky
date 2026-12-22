@@ -431,7 +431,7 @@ Each line must contain at least two columns:
 
 A unigram table containing three 1-grams and their number of occurences in the corpus:
 
-``` tsv
+```tsv
 E   445155370175
 T   330535289102
 A   286527429118
@@ -439,7 +439,7 @@ A   286527429118
 
 A bigram table containing three 2-grams and their number of occurences in the corpus:
 
-``` tsv
+```tsv
 TH  100272945963
 HE  86697336727
 IN  68595215308
@@ -447,7 +447,7 @@ IN  68595215308
 
 A trigram table containing three 3-grams and their number of occurences in the corpus:
 
-``` tsv
+```tsv
 THE 69221160871
 AND 26468697834
 ING 21289988294
@@ -820,7 +820,7 @@ Permutation is computationally expensive: even small regions can result in billi
 
 To manage this efficiently, Perky's code is highly-optimized and designed for parallel execution across multiple logical cores.
 
-On the test machine, for example, the efficiency (i.e., effective throughput) is in the sub-10ns range per permutation. For example, a permutation region of size 10 will have 10! (read as "10 [factorial](https://en.wikipedia.org/wiki/Factorial)") or 3,628,800 possible permutations. At ~10ns/permutation, Perky will require only 36 ms to score all permutations.
+On the test machine, for example, the efficiency (i.e., effective throughput) is in the sub-10ns range per permutation. For example, a permutation region of size 10 will have 10! (read as "10 [factorial](https://en.wikipedia.org/wiki/Factorial)") or 3,628,800 possible permutations. At \~10ns/permutation, Perky will require only 36 ms to score all permutations.
 
 In its quest to brute-force all possibilities, Perky will happily consume 100% of your CPU across all logical cores. You can ask it to chill out a bit (without reducing the total number of permutations) in two ways:
 
@@ -1286,11 +1286,6 @@ perky \
   }
 }
 ```
-
-<!--
-## Contributing
-&#10;Pull requests are welcome. Please open an issue first to discuss what you would like to change.
--->
 
 ## Author and copyright
 

@@ -1223,12 +1223,6 @@ perky \
 }
 ```
 
-<!--
-## Contributing
-
-Pull requests are welcome. Please open an issue first to discuss what you would like to change.
--->
-
 ## Author and copyright
 
 This project was written and copyrighted in 2025 by Chris McLaren ([@csmclaren](https://www.github.com/csmclaren)).
