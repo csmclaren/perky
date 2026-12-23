@@ -55,46 +55,46 @@ Then choose one or more of the following options based on the type of installati
 
   1. Install the binary to your Cargo bin directory (typically `$HOME/.cargo/bin`):
 
-      ```sh
-      cargo install perky
-      ```
+     ```sh
+     cargo install perky
+     ```
 
   2. (Optional) Test that the installation was successful by running Perky (from the directory containing the binary) with the `--help` argument.
 
-      ```sh
-      perky --help
-      ```
+     ```sh
+     perky --help
+     ```
 
 - To install the binary from source, follow these steps:
 
   1. Clone the [official repository](https://github.com/csmclaren/perky) from GitHub
 
-      ```sh
-      git clone https://github.com/csmclaren/perky.git
-      cd perky
-      ```
+     ```sh
+     git clone https://github.com/csmclaren/perky.git
+     cd perky
+     ```
 
   2. Build the binary, which will be placed in your target directory (typically `target/release/perky`):
 
-      ```sh
-      cargo build --release
-      ```
+     ```sh
+     cargo build --release
+     ```
 
   3. (Optional) Copy the binary to your Cargo bin directory (typically `$HOME/.cargo/bin`):
 
-      ```sh
-      cp target/release/perky ~/.cargo/bin/
-      ```
+     ```sh
+     cp target/release/perky ~/.cargo/bin/
+     ```
 
   4. (Optional) Test that the installation was successful by running Perky (from the directory containing the binary) with the `--help` argument.
 
-      ```sh
-      perky --help
-      ```
+     ```sh
+     perky --help
+     ```
 
 ### Install example files and resource files (Optional)
 
-This document refers to example files and resource files that are  part of the [official repository](https://github.com/csmclaren/perky) but are not included when installing from [crates.io](https://crates.io/crates/perky).
+This document refers to example files and resource files that are part of the [official repository](https://github.com/csmclaren/perky) but are not included when installing from [crates.io](https://crates.io/crates/perky).
 
 If you installed the binary from source, you already have these files. Otherwise, download and extract the [source archive]({{repository-url}}/archive/refs/tags/v{{version}}.tar.gz) for version {{version}}.
 
@@ -241,7 +241,7 @@ Key tables are JSON objects with the following structure:
 
   - A string assigns a character to that key. Characters must be ASCII, and the control characters SOH, STX, and ETX are reserved.
 
-  - A number represents a *placeholder*.
+  - A number represents a _placeholder_.
 
     > Note: The numbers 1, 2, and 3 are different from the strings "1", "2", or "3", which represent characters.
 
@@ -289,11 +289,11 @@ If one or more placeholders for a particular region are present in a key table, 
 
 ### N-gram tables
 
-An [n&#8209;gram](https://en.wikipedia.org/wiki/N-gram) is a contiguous sequence of *n* characters drawn from a larger text (a "corpus").
+An [n&#8209;gram](https://en.wikipedia.org/wiki/N-gram) is a contiguous sequence of _n_ characters drawn from a larger text (a "corpus").
 
 Perky supports three kinds of n&#8209;grams:
 
-- Unigrams (or "1-grams"): one-character sequences like  "E", "T", and "A".
+- Unigrams (or "1-grams"): one-character sequences like "E", "T", and "A".
 - Bigrams (or "2-grams"): two-character sequences like "TH", "HE", and "IN".
 - Trigrams (or "3-grams"): three-character sequences like "THE", "AND", and "ING".
 
@@ -398,61 +398,61 @@ Some metrics reflect effort or strain (for these, lower values are generally con
 ##### Unigram metrics
 
 | Metric | Direction | Description                                |
-|--------|:---------:|--------------------------------------------|
-| Lt     | ↑         | Left thumb unigram                         |
-| Li     | ↑         | Left index unigram                         |
-| Lm     | ↑         | Left middle unigram                        |
-| Lr     | ↓         | Left ring unigram                          |
-| Lp     | ↓         | Left pinky unigram                         |
-| Lh     | ↑         | Left hand unigram (sum of the above five)  |
-| Rt     | ↑         | Right thumb unigram                        |
-| Ri     | ↑         | Right index unigram                        |
-| Rm     | ↑         | Right middle unigram                       |
-| Rr     | ↓         | Right ring unigram                         |
-| Rp     | ↓         | Right pinky unigram                        |
-| Rh     | ↑         | Right hand unigram (sum of the above five) |
+| ------ | :-------: | ------------------------------------------ |
+| Lt     |     ↑     | Left thumb unigram                         |
+| Li     |     ↑     | Left index unigram                         |
+| Lm     |     ↑     | Left middle unigram                        |
+| Lr     |     ↓     | Left ring unigram                          |
+| Lp     |     ↓     | Left pinky unigram                         |
+| Lh     |     ↑     | Left hand unigram (sum of the above five)  |
+| Rt     |     ↑     | Right thumb unigram                        |
+| Ri     |     ↑     | Right index unigram                        |
+| Rm     |     ↑     | Right middle unigram                       |
+| Rr     |     ↓     | Right ring unigram                         |
+| Rp     |     ↓     | Right pinky unigram                        |
+| Rh     |     ↑     | Right hand unigram (sum of the above five) |
 
 Each of these metrics are self-explanatory from the description: they measure the number of occurences of a single character pressed by a particular digit or hand.
 
 ##### Bigram metrics
 
 | Metric | Direction | Description            |
-|--------|:---------:|------------------------|
-| Fsb    | ↓         | Full scissor bigram    |
-| Hsb    | ↓         | Half scissor bigram    |
-| Irb    | ↑         | Inward roll bigram     |
-| Lsb    | ↓         | Lateral stretch bigram |
-| Orb    | ↑         | Outward roll bigram    |
-| Sfb    | ↓         | Same finger bigram     |
+| ------ | :-------: | ---------------------- |
+| Fsb    |     ↓     | Full scissor bigram    |
+| Hsb    |     ↓     | Half scissor bigram    |
+| Irb    |     ↑     | Inward roll bigram     |
+| Lsb    |     ↓     | Lateral stretch bigram |
+| Orb    |     ↑     | Outward roll bigram    |
+| Sfb    |     ↓     | Same finger bigram     |
 
 ###### Fsb - Full Scissor Bigram
 
 - Both keys are pressed by the same hand
-- The keys are least *one* column apart and at least *two* rows apart from each other
+- The keys are least _one_ column apart and at least _two_ rows apart from each other
 - One key is pressed by a middle or ring finger and closer to the bottom of the keyboard than the other key
 
 ###### Hsb - Half Scissor Bigram
 
 - Both keys are pressed by the same hand
-- The keys are least *one* column apart and exactly *one* row apart from each other
+- The keys are least _one_ column apart and exactly _one_ row apart from each other
 - One key is pressed by a middle or ring finger and closer to the bottom of the keyboard than the other key
 
 ###### Irb - Inward Roll Bigram
 
 - Both keys are pressed by the same hand
-- The keys are *one* column apart from and on the same row as each other
+- The keys are _one_ column apart from and on the same row as each other
 - The digit movement proceeds inward: pinky → ring, ring → middle, or middle → index
 
 ###### Lsb - Lateral Stretch Bigram
 
 - Both keys are pressed by the same hand
-- The keys are least *two* columns apart from each other
+- The keys are least _two_ columns apart from each other
 - The keys are pressed by the index and middle fingers, in either order
 
 ###### Orb - Outward Roll Bigram
 
 - Both keys are pressed by the same hand
-- The keys are *one* column apart from and on the same row as each other
+- The keys are _one_ column apart from and on the same row as each other
 - The digit movement proceeds outward: index → middle, middle → ring, or ring → pinky
 
 ###### Sfb - Same Finger Bigram
@@ -463,11 +463,11 @@ Each of these metrics are self-explanatory from the description: they measure th
 ##### Trigram metrics
 
 | Metric | Direction | Description         |
-|--------|:---------:|---------------------|
-| Alt    | ↓         | Alternating trigram |
-| One    | ↓         | One handed trigram  |
-| Red    | ↓         | Redirect trigram    |
-| Rol    | ↓         | Roll trigram        |
+| ------ | :-------: | ------------------- |
+| Alt    |     ↓     | Alternating trigram |
+| One    |     ↓     | One handed trigram  |
+| Red    |     ↓     | Redirect trigram    |
+| Rol    |     ↓     | Roll trigram        |
 
 ###### Alt - Alternating Trigram
 
@@ -602,7 +602,7 @@ perky \
 
 ### Permuting
 
-Key tables can include up to three *permutation regions*. A permutation region is a set of keys that are assigned by permuting every possibility of a particular set of characters. The characters must be provided by the user.
+Key tables can include up to three _permutation regions_. A permutation region is a set of keys that are assigned by permuting every possibility of a particular set of characters. The characters must be provided by the user.
 
 This process creates a new key table for each permutation. Each key table is then scored against a chosen metric and only key tables with the best scores are retained. This enables an exhaustive search of variations to identify those with the most favourable ergonomic or statistical properties.
 
@@ -624,15 +624,15 @@ For example, to score against `hsb` (Half scissor bigrams), specify `--metric hs
 
 #### Goal
 
-When permuting, Perky scores the specified [metric](#metrics) by its direction, with the goal of finding the key tables generally considered better for that metric. To explicitly choose the goal for the metric, specify `--goal <GOAL>` (or `-g <GOAL>`), where `<GOAL>` is `max` or `min`. In this way, you can choose to find key tables generally considered *worse* for that metric.
+When permuting, Perky scores the specified [metric](#metrics) by its direction, with the goal of finding the key tables generally considered better for that metric. To explicitly choose the goal for the metric, specify `--goal <GOAL>` (or `-g <GOAL>`), where `<GOAL>` is `max` or `min`. In this way, you can choose to find key tables generally considered _worse_ for that metric.
 
 For example, one can score against `fsb` (Full scissor bigrams) to find the worst performing key tables by specifying `--metric fsb` and `--goal max`.
 
 #### Tolerance
 
-By default, only the best records are retained. You can instruct perky to be more flexible about what it retains by specifying a value for `--tolerance <TOLERANCE>`. *TOLERANCE* must be a number between 0.0 and 1.0.
+By default, only the best records are retained. You can instruct perky to be more flexible about what it retains by specifying a value for `--tolerance <TOLERANCE>`. _TOLERANCE_ must be a number between 0.0 and 1.0.
 
-To determine the threshold score that must be met for a record to be retained, when maximizing a metric, Perky multiplies the best score by *TOLERANCE* and, when minimizing a metric, Perky divides the best score by *TOLERANCE*.
+To determine the threshold score that must be met for a record to be retained, when maximizing a metric, Perky multiplies the best score by _TOLERANCE_ and, when minimizing a metric, Perky divides the best score by _TOLERANCE_.
 
 ##### Examples
 
@@ -772,9 +772,9 @@ Assuming you are using a fast machine and leveraging all its logical cores, you 
 Here are the number of permutations and estimates of the time required (assuming an efficiency of 10ns/permutation) to permute regions of size 8 through 18 (regions of size 7 or less are effectively instantaneous and regions of size 19 or greater take far too long):
 
 | \#  | Permutations                | Estimated time |
-|:---:|-----------------------------|----------------|
-| 8   | 8! (40,320)                 | 403.2 μs       |
-| 9   | 9! (362,880)                | 3.6 ms         |
+| :-: | --------------------------- | -------------- |
+|  8  | 8! (40,320)                 | 403.2 μs       |
+|  9  | 9! (362,880)                | 3.6 ms         |
 | 10  | 10! (3,628,800)             | 36 ms          |
 | 11  | 11! (39,916,800)            | 400 ms         |
 | 12  | 12! (479,001,600)           | 4.79 s         |
@@ -791,9 +791,9 @@ It is clear that the practical limit for a permutation region is about 15, and f
 
 #### Truncating
 
-The permutation process will retain up to 10,000 records *with identical scores* at any given time.
+The permutation process will retain up to 10,000 records _with identical scores_ at any given time.
 
-> Note: This limit does not affect the number of permutations considered, only the number retained *simultaneously* (because their scores are identical).
+> Note: This limit does not affect the number of permutations considered, only the number retained _simultaneously_ (because their scores are identical).
 
 This limit helps prevent running out of memory or slowing down the sorting and filtering steps (explained in subsequent sections) in pathological cases where too many records have identical scores for a given metric.
 
@@ -821,7 +821,7 @@ You may use each option multiple times and include multiple metrics per argument
 
 ##### Examples
 
-To sort the records first by the highest-scoring outward roll bigrams and then by the lowest-scoring full scissor bigrams, specify  `--sort-desc orb --sort-asc fsb`
+To sort the records first by the highest-scoring outward roll bigrams and then by the lowest-scoring full scissor bigrams, specify `--sort-desc orb --sort-asc fsb`
 
 #### Filtering
 
@@ -850,7 +850,7 @@ You may specify `--filter` multiple times, in which case all must evaluate to tr
 ###### Operators by precedence
 
 | Precedence    | Operators            |
-|---------------|----------------------|
+| ------------- | -------------------- |
 | 1 Unary       | `-` (negation), `!`  |
 | 2 Factor      | `*`, `/`             |
 | 3 Term        | `+`, `-`             |
@@ -869,9 +869,9 @@ Selection allows you to extract specific records from the filtered set. By defau
 
 ##### Syntax
 
-Specify `--max-selections <MAX_SELECTIONS>` to limit the records to the first *MAX_SELECTIONS*. `MAX_SELECTIONS` must fall within the bounds of the available records.
+Specify `--max-selections <MAX_SELECTIONS>` to limit the records to the first _MAX_SELECTIONS_. `MAX_SELECTIONS` must fall within the bounds of the available records.
 
-Specify `--index <INDEX>` to select the record at the *INDEX*. `INDEX` must fall within the bounds of the available records. Indices are 0-based, i.e., `--index 0` selects the first record. Negative indices count from the end, i.e., `--index=-1` selects the last record.
+Specify `--index <INDEX>` to select the record at the _INDEX_. `INDEX` must fall within the bounds of the available records. Indices are 0-based, i.e., `--index 0` selects the first record. Negative indices count from the end, i.e., `--index=-1` selects the last record.
 
 > Note: You should specify negative option arguments using the "=" syntax, such that your shell does not confuse a negative option argument with an option
 
