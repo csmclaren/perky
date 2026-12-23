@@ -142,8 +142,7 @@ pub fn score_ufs_without_details_unsafe<const C: usize, const R: usize>(
 ) -> (u64, u64) {
     let mut a = 0u64;
     let mut a_ew = 0u64;
-    for i in 0..uf_slice.len() {
-        let ((r, c, ..), effort) = uf_slice[i];
+    for &((r, c, ..), effort) in uf_slice {
         let b = unsafe { *key_table_matrix.get_unchecked(r).get_unchecked(c) };
         let key = UnigramKey::from(b).as_usize();
         let value = unsafe { *unigram_table.get_unchecked(key) };
@@ -237,8 +236,7 @@ pub fn score_bfs_without_details_unsafe<const C: usize, const R: usize>(
 ) -> (u64, u64) {
     let mut a = 0u64;
     let mut a_ew = 0u64;
-    for i in 0..bf_slice.len() {
-        let ((r1, c1, ..), (r2, c2, ..), effort) = bf_slice[i];
+    for &((r1, c1, ..), (r2, c2, ..), effort) in bf_slice {
         let b1 = unsafe { *key_table_matrix.get_unchecked(r1).get_unchecked(c1) };
         let b2 = unsafe { *key_table_matrix.get_unchecked(r2).get_unchecked(c2) };
         let key = BigramKey::from((b1, b2)).as_usize();
@@ -333,8 +331,7 @@ pub fn score_tfs_without_details_unsafe<const C: usize, const R: usize>(
 ) -> (u64, u64) {
     let mut a = 0u64;
     let mut a_ew = 0u64;
-    for i in 0..tf_slice.len() {
-        let ((r1, c1, ..), (r2, c2, ..), (r3, c3, ..), effort) = tf_slice[i];
+    for &((r1, c1, ..), (r2, c2, ..), (r3, c3, ..), effort) in tf_slice {
         let b1 = unsafe { *key_table_matrix.get_unchecked(r1).get_unchecked(c1) };
         let b2 = unsafe { *key_table_matrix.get_unchecked(r2).get_unchecked(c2) };
         let b3 = unsafe { *key_table_matrix.get_unchecked(r3).get_unchecked(c3) };

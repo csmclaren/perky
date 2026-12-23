@@ -9,7 +9,6 @@ use std::{
     path::{Path, PathBuf},
     sync::{Arc, Mutex},
     time::{Duration, Instant},
-    u64,
 };
 
 use clap::{ArgAction, Parser, ValueEnum};

@@ -315,8 +315,8 @@ pub fn filter_records(
                 for filter in filters {
                     use Value::*;
                     match filter.evaluate(&symbol_table) {
-                        Ok(Number(n)) if n == 0.0 => return None,
-                        Ok(Boolean(b)) if !b => return None,
+                        Ok(Number(0.0)) => return None,
+                        Ok(Boolean(false)) => return None,
                         Ok(_) => continue,
                         Err(e) => return Some(Err(e)),
                     }

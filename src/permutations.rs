@@ -13,6 +13,8 @@ use crate::{
     util::math::{factorial, generate_permutations_to_limit, index_to_permutation_in_place},
 };
 
+pub type Matrices<const C: usize, const R: usize> = Vec<[[u8; C]; R]>;
+
 #[inline]
 fn calculate_threshold(goal: Goal, best: u64, tolerance: f64) -> u64 {
     if tolerance == 1.0 {
@@ -99,6 +101,7 @@ fn truncate<const C: usize, const R: usize>(
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 #[inline]
 fn consider_record<const C: usize, const R: usize>(
     matrix: [[u8; C]; R],
@@ -157,6 +160,7 @@ pub fn convert_vec_opt_to_array<const N: usize, T: Default + Copy>(
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 pub fn permute_and_substitute<const C: usize, const R: usize, const N: usize>(
     matrix: &[[u8; C]; R],
     region1: ([u8; N], usize, &[(usize, usize)]),
@@ -170,7 +174,7 @@ pub fn permute_and_substitute<const C: usize, const R: usize, const N: usize>(
     max_records_opt: Option<u32>,
     parallelize: bool,
     sleep_ns: u64,
-) -> Result<(u64, bool, Vec<[[u8; C]; R]>, bool), Box<dyn Error>> {
+) -> Result<(u64, bool, Matrices<C, R>, bool), Box<dyn Error>> {
     let max_records_opt = max_records_opt.map(|max_records: u32| max_records as u64 + 1);
     let result = if parallelize {
         permute_and_substitute_parallel(
@@ -216,6 +220,7 @@ pub fn permute_and_substitute<const C: usize, const R: usize, const N: usize>(
     )
 }
 
+#[allow(clippy::too_many_arguments)]
 fn permute_and_substitute_parallel<const C: usize, const R: usize, const N: usize>(
     matrix: &[[u8; C]; R],
     region1: ([u8; N], usize, &[(usize, usize)]),
@@ -228,7 +233,7 @@ fn permute_and_substitute_parallel<const C: usize, const R: usize, const N: usiz
     max_permutations_opt: Option<u64>,
     max_records_opt: Option<u64>,
     sleep_ns: u64,
-) -> Result<(u64, bool, Vec<[[u8; C]; R]>), Box<dyn Error>> {
+) -> Result<(u64, bool, Matrices<C, R>), Box<dyn Error>> {
     const BATCH: u64 = 1000;
     use Goal::*;
     let initial_score = match goal {
@@ -437,10 +442,11 @@ fn permute_and_substitute_parallel<const C: usize, const R: usize, const N: usiz
     if let Ok(mut progress_fn) = progress_fn.lock() {
         progress_fn(n_permutations, true);
     }
-    let records: Vec<[[u8; C]; R]> = records.into_iter().map(|(_, _, m)| m).collect();
+    let records: Matrices<C, R> = records.into_iter().map(|(_, _, m)| m).collect();
     Ok((n_permutations, permutations_truncated, records))
 }
 
+#[allow(clippy::too_many_arguments)]
 fn permute_and_substitute_sequential<const C: usize, const R: usize, const N: usize>(
     matrix: &[[u8; C]; R],
     region1: ([u8; N], usize, &[(usize, usize)]),
@@ -453,7 +459,7 @@ fn permute_and_substitute_sequential<const C: usize, const R: usize, const N: us
     max_permutations_opt: Option<u64>,
     max_records_opt: Option<u64>,
     sleep_ns: u64,
-) -> Result<(u64, bool, Vec<[[u8; C]; R]>), Box<dyn Error>> {
+) -> Result<(u64, bool, Matrices<C, R>), Box<dyn Error>> {
     const BATCH: u64 = 1000000;
     use Goal::*;
     let initial_score = match goal {
@@ -529,6 +535,6 @@ fn permute_and_substitute_sequential<const C: usize, const R: usize, const N: us
         n_permutations < max_permutations
     });
     progress_fn(n_permutations, true);
-    let records: Vec<[[u8; C]; R]> = records.into_iter().map(|(_, _, m)| m).collect();
+    let records: Matrices<C, R> = records.into_iter().map(|(_, _, m)| m).collect();
     Ok((n_permutations, permutations_truncated, records))
 }

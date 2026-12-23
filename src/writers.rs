@@ -78,9 +78,8 @@ pub fn write_matrix<const C: usize, const R: usize>(
     const VALUE_MIN: f32 = 0.75;
     let mut color_spec = ColorSpec::new();
     let (top, right, bottom, left) = crop_rect_trbl_opt.unwrap_or((0, 0, 0, 0));
-    for row in top..R.saturating_sub(bottom) {
-        for col in left..C.saturating_sub(right) {
-            let byte = matrix[row][col];
+    for row in matrix.iter().take(R.saturating_sub(bottom)).skip(top) {
+        for &byte in row.iter().take(C.saturating_sub(right)).skip(left) {
             match byte {
                 0 => {
                     writer.set_color(&STYLE_NONE)?;
@@ -157,6 +156,7 @@ pub static STYLE_DURATION_INCOMPLETE: LazyLock<ColorSpec> = LazyLock::new(|| {
     color_spec
 });
 
+#[allow(clippy::too_many_arguments)]
 pub fn write_progress(
     writer: &mut dyn WriteColor,
     n: u64,

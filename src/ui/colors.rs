@@ -8,7 +8,7 @@ pub fn hsv_to_rgb(h: f32, s: f32, v: f32) -> (u8, u8, u8) {
         2 => (0.0, c, x),
         3 => (0.0, x, c),
         4 => (x, 0.0, c),
-        5 | _ => (c, 0.0, x),
+        _ => (c, 0.0, x),
     };
     let m = v - c;
     let r = ((r1 + m) * 255.0).round() as u8;

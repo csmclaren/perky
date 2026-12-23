@@ -101,10 +101,10 @@ pub fn index_to_permutation_in_place<const N: usize, T: Copy + Default>(
     available[..input_length].copy_from_slice(input);
     f /= input_length as u64;
     let mut remaining = input_length;
-    for i in 0..input_length {
+    for item in &mut output[..input_length] {
         let pos = (index / f) as usize;
         index %= f;
-        output[i] = available[pos];
+        *item = available[pos];
         for j in pos..remaining - 1 {
             available[j] = available[j + 1];
         }
