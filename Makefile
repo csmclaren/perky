@@ -145,28 +145,10 @@ dist/$(NAME)-$(VERSION)-resources.zip: dist/.stamps/resources.sha256
 .PHONY: dist-docs
 dist-docs: dist/.stamps/docs.sha256
 
-dist/.stamps/docs.sha256: \
-	$(wildcard $(FILTER_DIR)/*) \
-	$(wildcard $(TEMPLATE_DIR)/*) \
-	$(CSS) \
-	docs/src/$(NAME).md | check-pandoc
+dist/.stamps/docs.sha256: docs/build/$(NAME).html
 	@mkdir -p $(@D)
 	@mkdir -p dist/docs/
-	pandoc \
-		--css $(CSS) \
-		--embed-resources \
-		--from gfm \
-		--lua-filter=$(FILTER_DIR)/replace.lua \
-		--lua-filter=$(FILTER_DIR)/toc.lua \
-		--metadata name=$(NAME) \
-		--metadata repository-url=$(REPOSITORY_URL) \
-		--metadata rust-version=$(RUST_VERSION) \
-		--metadata version=$(VERSION) \
-		--output dist/docs/$(NAME)-$(VERSION).html \
-		--template $(TEMPLATE_DIR)/default.html \
-		--to html \
-		--wrap none \
-		docs/src/$(NAME).md
+	cp docs/build/$(NAME).html dist/docs/$(NAME)-$(VERSION).html
 	find dist/docs -type d -exec chmod 755 {} +
 	find dist/docs -type f -exec chmod 644 {} +
 	TZ=UTC find dist/docs -exec touch -t $(ZERO_TIMESTAMP) {} +
@@ -220,7 +202,30 @@ dist/.stamps/resources.sha256: | check-rsync
 .PHONY: docs
 docs: \
 	dist-docs \
+	docs/build/$(NAME).html \
 	docs/build/$(NAME).md
+
+docs/build/$(NAME).html: \
+	$(wildcard $(FILTER_DIR)/*) \
+	$(wildcard $(TEMPLATE_DIR)/*) \
+	$(CSS) \
+	docs/src/$(NAME).md | check-pandoc
+	@mkdir -p $(@D)
+	pandoc \
+		--css $(CSS) \
+		--embed-resources \
+		--from gfm \
+		--lua-filter=$(FILTER_DIR)/replace.lua \
+		--lua-filter=$(FILTER_DIR)/toc.lua \
+		--metadata name=$(NAME) \
+		--metadata repository-url=$(REPOSITORY_URL) \
+		--metadata rust-version=$(RUST_VERSION) \
+		--metadata version=$(VERSION) \
+		--output $@ \
+		--template $(TEMPLATE_DIR)/default.html \
+		--to html \
+		--wrap none \
+		docs/src/$(NAME).md
 
 docs/build/$(NAME).md: \
 	$(wildcard $(FILTER_DIR)/*) \
