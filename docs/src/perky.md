@@ -1,7 +1,8 @@
 ---
 filter_replace:
   codeblocks: [toml]
-filter_toc_exclude_pattern: 'table%-of%-contents'
+filter_toc:
+  exclude_pattern: 'table%-of%-contents'
 title: 'Perky'
 ---
 
