@@ -139,10 +139,10 @@ impl<const C: usize, const R: usize> LayoutTable<C, R> {
     pub fn mask<F: FnMut(usize, usize, &Digit) -> bool>(&mut self, mut predicate: F) {
         (0..R).for_each(|r| {
             (0..C).for_each(|c| {
-                if let Some(digit) = &self.0[r][c] {
-                    if !predicate(r, c, digit) {
-                        self.0[r][c] = None;
-                    }
+                if let Some(digit) = &self.0[r][c]
+                    && !predicate(r, c, digit)
+                {
+                    self.0[r][c] = None;
                 }
             })
         })

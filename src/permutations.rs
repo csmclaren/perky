@@ -174,7 +174,7 @@ pub fn permute_and_substitute<const C: usize, const R: usize, const N: usize>(
     let max_records_opt = max_records_opt.map(|max_records: u32| max_records as u64 + 1);
     let result = if parallelize {
         permute_and_substitute_parallel(
-            &matrix,
+            matrix,
             region1,
             region2,
             region3,
@@ -188,7 +188,7 @@ pub fn permute_and_substitute<const C: usize, const R: usize, const N: usize>(
         )
     } else {
         permute_and_substitute_sequential(
-            &matrix,
+            matrix,
             region1,
             region2,
             region3,
@@ -203,7 +203,7 @@ pub fn permute_and_substitute<const C: usize, const R: usize, const N: usize>(
     };
     result.map(
         |(total_permutations, permutations_truncated, mut records)| {
-            let records_truncated = max_records_opt.map_or(false, |max_records| {
+            let records_truncated = max_records_opt.is_some_and(|max_records| {
                 records.len() as u64 >= max_records && records.pop().is_some()
             });
             (
@@ -392,10 +392,10 @@ fn permute_and_substitute_parallel<const C: usize, const R: usize, const N: usiz
                     VecDeque::with_capacity(max_records_opt.unwrap_or(0) as usize);
                 let max_records_opt = max_records_opt.map(|max_records| max_records as usize);
                 while !left.is_empty() && !right.is_empty() {
-                    if let Some(max_records) = max_records_opt {
-                        if merged.len() >= max_records {
-                            return (merged, best_score, threshold_score);
-                        }
+                    if let Some(max_records) = max_records_opt
+                        && merged.len() >= max_records
+                    {
+                        return (merged, best_score, threshold_score);
                     }
                     let (s1, i1, _) = *left.front().unwrap();
                     let (s2, i2, _) = *right.front().unwrap();
@@ -516,7 +516,7 @@ fn permute_and_substitute_sequential<const C: usize, const R: usize, const N: us
                     &mut threshold_score,
                 );
                 n_permutations += 1;
-                if n_permutations % BATCH == 0 {
+                if n_permutations.is_multiple_of(BATCH) {
                     progress_fn(n_permutations, false);
                 }
                 if sleep_ns != 0 {

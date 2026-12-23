@@ -377,11 +377,11 @@ impl Parser {
     }
 
     fn match_token(&mut self, token: &Token) -> bool {
-        if let Some(t) = self.tokens.get(self.position) {
-            if t == token {
-                self.position += 1;
-                return true;
-            }
+        if let Some(t) = self.tokens.get(self.position)
+            && t == token
+        {
+            self.position += 1;
+            return true;
         }
         false
     }
@@ -560,16 +560,15 @@ impl Expression {
             } => {
                 let left = left.reduce();
                 let right = right.reduce();
-                if *operator == BinaryOperator::Div {
-                    if let (Expression::Number(_), Expression::Number(r)) = (&left, &right) {
-                        if !r.is_finite() || *r == 0.0 {
-                            return Expression::Binary {
-                                left: Box::new(left),
-                                operator: *operator,
-                                right: Box::new(right),
-                            };
-                        }
-                    }
+                if *operator == BinaryOperator::Div
+                    && let (Expression::Number(_), Expression::Number(r)) = (&left, &right)
+                    && (!r.is_finite() || *r == 0.0)
+                {
+                    return Expression::Binary {
+                        left: Box::new(left),
+                        operator: *operator,
+                        right: Box::new(right),
+                    };
                 }
                 match (&left, &right, operator) {
                     (Number(l), Number(r), BinaryOperator::Add) => Number(l + r),

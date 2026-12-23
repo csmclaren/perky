@@ -199,21 +199,19 @@ pub fn write_progress(
             format_seconds_f64(duration_complete_seconds, decimal_places)
         )?;
         writer.reset()?;
-        if estimate_duration_incomplete {
-            if let Some(frac_complete) = frac_complete_opt {
-                if frac_complete > 0.0 {
-                    let estimated_total_seconds = duration_complete_seconds / frac_complete;
-                    let estimated_remaining_seconds =
-                        estimated_total_seconds - duration_complete_seconds;
-                    writer.set_color(&STYLE_DURATION_INCOMPLETE)?;
-                    write!(
-                        writer,
-                        "  (~ {} remaining)",
-                        format_seconds_f64(estimated_remaining_seconds, decimal_places)
-                    )?;
-                    writer.reset()?;
-                }
-            }
+        if estimate_duration_incomplete
+            && let Some(frac_complete) = frac_complete_opt
+            && frac_complete > 0.0
+        {
+            let estimated_total_seconds = duration_complete_seconds / frac_complete;
+            let estimated_remaining_seconds = estimated_total_seconds - duration_complete_seconds;
+            writer.set_color(&STYLE_DURATION_INCOMPLETE)?;
+            write!(
+                writer,
+                "  (~ {} remaining)",
+                format_seconds_f64(estimated_remaining_seconds, decimal_places)
+            )?;
+            writer.reset()?;
         }
     }
     writer.flush()
@@ -343,8 +341,8 @@ pub fn write_record_json(
     let key_table_json: Value = (&key_table).into();
     let unigram_details_json = record
         .unigram_measurements
-        .iter()
-        .filter_map(|(metric, _)| {
+        .keys()
+        .filter_map(|metric| {
             record.iter_unigram_details(*metric).map(|detail_rows| {
                 (
                     metric.to_string(),
@@ -359,8 +357,8 @@ pub fn write_record_json(
         .collect::<BTreeMap<_, _>>();
     let bigram_details_json = record
         .bigram_measurements
-        .iter()
-        .filter_map(|(metric, _)| {
+        .keys()
+        .filter_map(|metric| {
             record.iter_bigram_details(*metric).map(|detail_rows| {
                 (
                     metric.to_string(),
@@ -375,8 +373,8 @@ pub fn write_record_json(
         .collect::<BTreeMap<_, _>>();
     let trigram_details_json = record
         .trigram_measurements
-        .iter()
-        .filter_map(|(metric, _)| {
+        .keys()
+        .filter_map(|metric| {
             record.iter_trigram_details(*metric).map(|detail_rows| {
                 (
                     metric.to_string(),

@@ -366,7 +366,7 @@ fn parse_sort_rules() -> Result<Vec<metrics::SortRule>, Box<dyn Error>> {
             let metric = metrics::Metric::from(&Metric::from_str(&next_argument, true)?);
             result.push(metrics::SortRule {
                 metric,
-                sort_direction: sort_direction.clone(),
+                sort_direction,
             });
         }
     }
@@ -771,7 +771,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     // Deduplicating
 
     let mut seen = HashSet::new();
-    records.retain(|k| seen.insert(k.clone()));
+    records.retain(|k| seen.insert(*k));
     let total_unique_records = records.len();
 
     // Measuring
@@ -936,7 +936,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             write_records_text(
                 &mut stdout,
                 records.into_iter(),
-                (total_selected_records > 1).then(|| total_selected_records),
+                (total_selected_records > 1).then_some(total_selected_records),
                 unigram_table_normalized,
                 print_summaries,
                 print_perc,

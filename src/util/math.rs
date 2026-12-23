@@ -19,7 +19,7 @@ pub fn crop_matrix<const C: usize, const R: usize, T>(
     let mut bottom = 0;
     let mut left = 0;
     for r in matrix {
-        if r.iter().any(|b| predicate(b)) {
+        if r.iter().any(&predicate) {
             break;
         }
         top += 1;
@@ -31,7 +31,7 @@ pub fn crop_matrix<const C: usize, const R: usize, T>(
         right += 1;
     }
     for r in matrix.iter().rev() {
-        if r.iter().any(|b| predicate(b)) {
+        if r.iter().any(&predicate) {
             break;
         }
         bottom += 1;

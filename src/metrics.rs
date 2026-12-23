@@ -257,7 +257,7 @@ impl Display for UnigramMetric {
 impl WriteStyled for UnigramMetric {
     fn write_styled(&self, writer: &mut dyn WriteColor) -> io::Result<()> {
         writer.set_color(&STYLE_UNIGRAM_METRIC)?;
-        write!(writer, "{}", self.to_string())?;
+        write!(writer, "{}", self)?;
         writer.reset()
     }
 }
@@ -318,7 +318,7 @@ impl Display for BigramMetric {
 impl WriteStyled for BigramMetric {
     fn write_styled(&self, writer: &mut dyn WriteColor) -> io::Result<()> {
         writer.set_color(&STYLE_BIGRAM_METRIC)?;
-        write!(writer, "{}", self.to_string())?;
+        write!(writer, "{}", self)?;
         writer.reset()
     }
 }
@@ -367,7 +367,7 @@ impl Display for TrigramMetric {
 impl WriteStyled for TrigramMetric {
     fn write_styled(&self, writer: &mut dyn WriteColor) -> io::Result<()> {
         writer.set_color(&STYLE_TRIGRAM_METRIC)?;
-        write!(writer, "{}", self.to_string())?;
+        write!(writer, "{}", self)?;
         writer.reset()
     }
 }
