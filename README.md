@@ -35,8 +35,6 @@ This project includes a user manual which includes information on how to install
 The user manual is available here, in various formats:
 
 - [HTML](docs/build/perky.html)
-- [HTML (.tar.gz)](https://github.com/csmclaren/perky/releases/download/v0.2.0/perky-0.2.0-docs.tar.gz)
-- [HTML (.zip)](https://github.com/csmclaren/perky/releases/download/v0.2.0/perky-0.2.0-docs.zip)
 - [Markdown](docs/build/perky.md)
 
 The HTML version is a single file. To view it, download it then open it in a browser.

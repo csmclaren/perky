@@ -96,14 +96,9 @@ Then choose one or more of the following options based on the type of installati
 
 This document refers to example files and resource files that are  part of the [official repository](https://github.com/csmclaren/perky) but are not included when installing from [crates.io](https://crates.io/crates/perky).
 
-These can be downloaded here:
+If you installed the binary from source, you already have these files. Otherwise, download and extract the [source archive]({{repository-url}}/archive/refs/tags/v{{version}}.tar.gz) for version {{version}}.
 
-- [Examples (.tar.gz)]({{repository-url}}/releases/download/v{{version}}/{{name}}-{{version}}-examples.tar.gz)
-- [Examples (.zip)]({{repository-url}}/releases/download/v{{version}}/{{name}}-{{version}}-examples.zip)
-- [Resources (.tar.gz)]({{repository-url}}/releases/download/v{{version}}/{{name}}-{{version}}-resources.tar.gz)
-- [Resources (.zip)]({{repository-url}}/releases/download/v{{version}}/{{name}}-{{version}}-resources.zip)
-
-Any references to example files or resource files in this document assume their respective `.tar.gz` or `.zip` file has been extracted to the current working directory.
+Any references to example files or resource files in this document assume the `examples` and `resources` directories are in the current working directory.
 
 ### Add the library to another project as a dependency (Advanced)
 

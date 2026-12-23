@@ -9,42 +9,6 @@ endif
 include meta.mk
 export NAME REPOSITORY_URL RUST_VERSION VERSION
 
-export COPYFILE_DISABLE=1
-
-FIND_EXCLUDES  := \
-	\( \
-		-name '.DS_Store' -o \
-		-name '.Spotlight-*' -o \
-		-name '.Trashes' -o \
-		-name '._*' \
-	\) \
-	-prune -o \
-	-type f \
-	-print
-
-RSYNC_EXCLUDES := \
-	--exclude '.DS_Store' \
-	--exclude '.Spotlight-*' \
-	--exclude '.Trashes' \
-	--exclude '._*'
-
-RSYNC := rsync -a --delete --delete-excluded $(RSYNC_EXCLUDES)
-
-SHA256SUM := $(shell command -v sha256sum >/dev/null 2>&1 && printf '%s' 'sha256sum' || printf '%s' 'shasum -a 256')
-
-TAR := tar \
-	--format=ustar \
-	--group=0 \
-	--no-acls --no-mac-metadata --no-xattrs \
-	--numeric-owner \
-	--options gzip:!timestamp,gzip:compression-level=9 \
-	--owner=0 \
-	-czf
-
-ZIP := zip -X
-
-ZERO_TIMESTAMP := 197001010000
-
 CSS := $(PANDOC_TOOLS_ROOT)/css/default.css
 FILTER_DIR := $(PANDOC_TOOLS_ROOT)/filters
 TEMPLATE_DIR := $(PANDOC_TOOLS_ROOT)/templates
@@ -55,10 +19,10 @@ TEMPLATE_DIR := $(PANDOC_TOOLS_ROOT)/templates
 all: build
 
 .PHONY: build
-build: check dist docs
+build: check docs
 
 .PHONY: check
-check: check-cargo check-cargo-toml check-jq check-pandoc check-rsync
+check: check-cargo check-cargo-toml check-jq check-pandoc
 
 .PHONY: check-cargo
 check-cargo:
@@ -100,108 +64,12 @@ check-pandoc:
 	@command -v pandoc >/dev/null 2>&1 || \
 		{ echo "Error: 'pandoc' is not installed or not in PATH." >&2; exit 1; }
 
-.PHONY: check-rsync
-check-rsync:
-	@command -v rsync >/dev/null 2>&1 || \
-		{ echo "Error: 'rsync' is not installed or not in PATH." >&2; exit 1; }
-
 .PHONY: clean
 clean:
-	$(RM) -fr dist docs/build
-
-.PHONY: dist
-dist: \
-	dist/$(NAME)-$(VERSION)-docs.tar.gz \
-	dist/$(NAME)-$(VERSION)-docs.zip \
-	dist/$(NAME)-$(VERSION)-examples.tar.gz \
-	dist/$(NAME)-$(VERSION)-examples.zip \
-	dist/$(NAME)-$(VERSION)-resources.tar.gz \
-	dist/$(NAME)-$(VERSION)-resources.zip
-
-dist/$(NAME)-$(VERSION)-docs.tar.gz: dist/.stamps/docs.sha256
-	@mkdir -p $(@D)
-	cd dist && find docs $(FIND_EXCLUDES) | LC_ALL=C sort | $(TAR) $(abspath $@) -T -
-
-dist/$(NAME)-$(VERSION)-docs.zip: dist/.stamps/docs.sha256
-	@mkdir -p $(@D)
-	cd dist && find docs $(FIND_EXCLUDES) | LC_ALL=C sort | $(ZIP) -@ $(abspath $@)
-
-dist/$(NAME)-$(VERSION)-examples.tar.gz: dist/.stamps/examples.sha256
-	@mkdir -p $(@D)
-	cd dist && find examples $(FIND_EXCLUDES) | LC_ALL=C sort | $(TAR) $(abspath $@) -T -
-
-dist/$(NAME)-$(VERSION)-examples.zip: dist/.stamps/examples.sha256
-	@mkdir -p $(@D)
-	cd dist && find examples $(FIND_EXCLUDES) | LC_ALL=C sort | $(ZIP) -@ $(abspath $@)
-
-dist/$(NAME)-$(VERSION)-resources.tar.gz: dist/.stamps/resources.sha256
-	@mkdir -p $(@D)
-	cd dist && find resources $(FIND_EXCLUDES) | LC_ALL=C sort | $(TAR) $(abspath $@) -T -
-
-dist/$(NAME)-$(VERSION)-resources.zip: dist/.stamps/resources.sha256
-	@mkdir -p $(@D)
-	cd dist && find resources $(FIND_EXCLUDES) | LC_ALL=C sort | $(ZIP) -@ $(abspath $@)
-
-.PHONY: dist-docs
-dist-docs: dist/.stamps/docs.sha256
-
-dist/.stamps/docs.sha256: docs/build/$(NAME).html
-	@mkdir -p $(@D)
-	@mkdir -p dist/docs/
-	cp docs/build/$(NAME).html dist/docs/$(NAME)-$(VERSION).html
-	find dist/docs -type d -exec chmod 755 {} +
-	find dist/docs -type f -exec chmod 644 {} +
-	TZ=UTC find dist/docs -exec touch -t $(ZERO_TIMESTAMP) {} +
-	HASH=$$(cd dist && \
-		find docs -type f -print0 \
-		| xargs -0 $(SHA256SUM) \
-		| LC_ALL=C sort \
-		| $(SHA256SUM) \
-		| awk '{print $$1}') ; \
-	NEW=$$(mktemp); printf '%s\n' "$$HASH" > "$$NEW"; \
-	if [ -f $@ ] && cmp -s "$$NEW" $@; then rm -f "$$NEW"; else mv -f "$$NEW" $@; fi
-
-.PHONY: dist-examples
-dist-examples: dist/.stamps/examples.sha256
-
-dist/.stamps/examples.sha256: | check-rsync
-	@mkdir -p $(@D)
-	@mkdir -p dist/examples/
-	$(RSYNC) examples/ dist/examples/
-	find dist/examples -type d -exec chmod 755 {} +
-	find dist/examples -type f -exec chmod 644 {} +
-	TZ=UTC find dist/examples -exec touch -t $(ZERO_TIMESTAMP) {} +
-	HASH=$$(cd dist && \
-		find examples -type f -print0 \
-		| xargs -0 $(SHA256SUM) \
-		| LC_ALL=C sort \
-		| $(SHA256SUM) \
-		| awk '{print $$1}') ; \
-	NEW=$$(mktemp); printf '%s\n' "$$HASH" > "$$NEW"; \
-	if [ -f $@ ] && cmp -s "$$NEW" $@; then rm -f "$$NEW"; else mv -f "$$NEW" $@; fi
-
-.PHONY: dist-resources
-dist-resources: dist/.stamps/resources.sha256
-
-dist/.stamps/resources.sha256: | check-rsync
-	@mkdir -p $(@D)
-	@mkdir -p dist/resources/
-	$(RSYNC) resources/ dist/resources/
-	find dist/resources -type d -exec chmod 755 {} +
-	find dist/resources -type f -exec chmod 644 {} +
-	TZ=UTC find dist/resources -exec touch -t $(ZERO_TIMESTAMP) {} +
-	HASH=$$(cd dist && \
-		find resources -type f -print0 \
-		| xargs -0 $(SHA256SUM) \
-		| LC_ALL=C sort \
-		| $(SHA256SUM) \
-		| awk '{print $$1}') ; \
-	NEW=$$(mktemp); printf '%s\n' "$$HASH" > "$$NEW"; \
-	if [ -f $@ ] && cmp -s "$$NEW" $@; then rm -f "$$NEW"; else mv -f "$$NEW" $@; fi
+	$(RM) -fr docs/build
 
 .PHONY: docs
 docs: \
-	dist-docs \
 	docs/build/$(NAME).html \
 	docs/build/$(NAME).md
 
