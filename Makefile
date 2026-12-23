@@ -7,7 +7,7 @@ $(error pandoc-tools $(PANDOC_TOOLS_VERSION) is required in $(PANDOC_TOOLS_ROOT)
 endif
 
 include meta.mk
-export NAME REF REPOSITORY_URL RUST_VERSION VERSION
+export NAME REPOSITORY_URL RUST_VERSION VERSION
 
 export COPYFILE_DISABLE=1
 
@@ -156,11 +156,8 @@ dist/.stamps/docs.sha256: \
 		--css $(CSS) \
 		--embed-resources \
 		--from gfm \
-		--lua-filter=$(FILTER_DIR)/process-github-links.lua \
 		--lua-filter=$(FILTER_DIR)/replace.lua \
 		--lua-filter=$(FILTER_DIR)/toc.lua \
-		--metadata filter_process_github_links.ref=$(REF) \
-		--metadata filter_process_github_links.repo=$(NAME) \
 		--metadata name=$(NAME) \
 		--metadata repository-url=$(REPOSITORY_URL) \
 		--metadata rust-version=$(RUST_VERSION) \

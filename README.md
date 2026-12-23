@@ -2,7 +2,7 @@
 
 Perky is a library and command-line interface (CLI) for evaluating and optimizing keyboard layouts.
 
-It is intended for use by designers, researchers, and enthusiasts who want a principled, data-driven method to quantitatively assess and improve the efficiency of keyboard layouts, using metrics derived from [n‑gram tables](#n-gram-tables) and the ergonomics of the hand.
+It is intended for use by designers, researchers, and enthusiasts who want a principled, data-driven method to quantitatively assess and improve the efficiency of keyboard layouts, using metrics derived from [n‑gram tables](docs/build/perky.md#n-gram-tables) and the ergonomics of the hand.
 
 Perky's unique feature is a high-performance, parallelized, and permutation-based analysis engine that can exhaustively determine the best keyboard layouts given specific constraints.
 
@@ -14,7 +14,7 @@ Perky's unique feature is a high-performance, parallelized, and permutation-base
 
 - ⚖️ Comprehensive scoring engine
 
-  Evaluate your layout using a wide range of [metrics](#metrics). Scores are calculated based on digit (finger or thumb) movement and n‑gram frequency data, reflecting real-world usage patterns.
+  Evaluate your layout using a wide range of [metrics](docs/build/perky.md#metrics). Scores are calculated based on digit (finger or thumb) movement and n‑gram frequency data, reflecting real-world usage patterns.
 
 - 🔢 High-performance permutation engine
 
@@ -36,7 +36,7 @@ The user manual is available here, in various formats:
 
 - [HTML (.tar.gz)](https://github.com/csmclaren/perky/releases/download/v0.2.0/perky-0.2.0-docs.tar.gz)
 - [HTML (.zip)](https://github.com/csmclaren/perky/releases/download/v0.2.0/perky-0.2.0-docs.zip)
-- [Markdown](/docs/build/perky.md)
+- [Markdown](docs/build/perky.md)
 
 ## Author and copyright
 
@@ -44,4 +44,4 @@ This project was written and copyrighted in 2025 by Chris McLaren ([@csmclaren](
 
 ## License
 
-Unless otherwise noted, all files in this project are licensed under the [MIT License](https://choosealicense.com/licenses/mit/). See the [LICENSE](/LICENSE.txt) file for details.
+Unless otherwise noted, all files in this project are licensed under the [MIT License](https://choosealicense.com/licenses/mit/). See the [LICENSE](LICENSE.txt) file for details.
