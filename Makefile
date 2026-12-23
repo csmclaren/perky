@@ -107,7 +107,6 @@ check-rsync:
 
 .PHONY: clean
 clean:
-	$(RM) -f README.md
 	$(RM) -fr dist docs/build
 
 .PHONY: dist
@@ -224,8 +223,7 @@ dist/.stamps/resources.sha256: | check-rsync
 .PHONY: docs
 docs: \
 	dist-docs \
-	docs/build/$(NAME).md \
-	README.md
+	docs/build/$(NAME).md
 
 docs/build/$(NAME).md: \
 	$(wildcard $(FILTER_DIR)/*) \
@@ -243,22 +241,6 @@ docs/build/$(NAME).md: \
 		--to gfm \
 		--wrap none \
 		docs/src/$(NAME).md
-
-README.md: \
-	$(wildcard $(FILTER_DIR)/*) \
-	docs/src/README.md | check-pandoc
-	pandoc \
-		--from gfm \
-		--lua-filter=$(FILTER_DIR)/replace.lua \
-		--lua-filter=$(FILTER_DIR)/toc.lua \
-		--metadata name=$(NAME) \
-		--metadata repository-url=$(REPOSITORY_URL) \
-		--metadata rust-version=$(RUST_VERSION) \
-		--metadata version=$(VERSION) \
-		--output $@ \
-		--to gfm \
-		--wrap none \
-		docs/src/README.md
 
 .PHONY: clean-resources
 clean-resources:
