@@ -1,6 +1,4 @@
-use core::error::Error;
-
-use std::{fs::File, path::Path};
+use std::{error::Error, fs::File, path::Path};
 
 use serde_json::Value;
 

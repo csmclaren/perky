@@ -1,10 +1,9 @@
-use core::{
+use std::{
+    collections::{HashMap, HashSet},
     convert::TryFrom,
     error::Error,
     fmt::{self, Display},
 };
-
-use std::collections::{HashMap, HashSet};
 
 #[derive(Clone, Debug, PartialEq)]
 enum Token {

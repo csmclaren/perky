@@ -1,4 +1,4 @@
-use core::cmp::Reverse;
+use std::cmp::Reverse;
 
 use crate::{scores::Score, weights::Weight};
 

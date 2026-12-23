@@ -1,6 +1,7 @@
-use core::error::Error;
-
-use std::io::{self, Read, Write};
+use std::{
+    error::Error,
+    io::{self, Read, Write},
+};
 
 use serde::{Serialize, de::DeserializeOwned};
 

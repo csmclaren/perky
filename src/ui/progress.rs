@@ -1,3 +1,5 @@
+use std::iter;
+
 pub fn create_progress_bar(length: usize, value: f32) -> String {
     const BLOCKS: [char; 9] = [' ', '▏', '▎', '▍', '▌', '▋', '▊', '▉', '█'];
     const NUM_BLOCKS: usize = BLOCKS.len() - 1;
@@ -6,10 +8,10 @@ pub fn create_progress_bar(length: usize, value: f32) -> String {
     let partial_blocks = progress_in_blocks - full_blocks as f32;
     let index = (partial_blocks * NUM_BLOCKS as f32).round() as usize;
     let mut s = String::with_capacity(length);
-    s.extend(std::iter::repeat_n('█', full_blocks));
+    s.extend(iter::repeat_n('█', full_blocks));
     if full_blocks < length {
         s.push(BLOCKS[index]);
-        s.extend(std::iter::repeat_n(' ', length - full_blocks - 1));
+        s.extend(iter::repeat_n(' ', length - full_blocks - 1));
     }
     s
 }

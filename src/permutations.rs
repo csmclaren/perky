@@ -1,9 +1,9 @@
-use core::{error::Error, sync::atomic, time::Duration};
-
 use std::{
     collections::VecDeque,
-    sync::{Arc, Mutex},
+    error::Error,
+    sync::{Arc, Mutex, atomic},
     thread::sleep,
+    time::Duration,
 };
 
 use rayon::iter::{IntoParallelIterator, ParallelIterator};
@@ -62,7 +62,7 @@ fn insert_sorted<const C: usize, const R: usize>(
     matrix: [[u8; C]; R],
 ) {
     let pos = match deque.binary_search_by(|(s, i, _)| match s.cmp(&score).reverse() {
-        core::cmp::Ordering::Equal => i.cmp(&index),
+        std::cmp::Ordering::Equal => i.cmp(&index),
         other => other,
     }) {
         Ok(i) => i + 1,

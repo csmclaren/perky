@@ -1,9 +1,7 @@
-use core::time::Duration;
-
 use std::{
     sync::{Arc, Mutex},
     thread::sleep,
-    time::Instant,
+    time::{Duration, Instant},
 };
 
 pub fn throttle<F: 'static + FnMut(Args) + Send, Args: 'static + Send>(

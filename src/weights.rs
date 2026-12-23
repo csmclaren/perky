@@ -1,4 +1,4 @@
-use core::fmt::{self, Display};
+use std::fmt::{self, Display};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Weight {

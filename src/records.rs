@@ -1,6 +1,8 @@
-use core::{cmp::Ordering, fmt::Display};
-
-use std::collections::{BTreeMap, HashMap};
+use std::{
+    cmp::Ordering,
+    collections::{BTreeMap, HashMap},
+    fmt::Display,
+};
 
 use crate::{
     expressions::{EvalError, Expression, Value},

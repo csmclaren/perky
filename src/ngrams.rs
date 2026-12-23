@@ -1,12 +1,9 @@
-use core::{
+use std::{
     error::Error,
     fmt::{self, Display},
-    iter,
-};
-
-use std::{
     fs::File,
     io::{self, BufReader, Read},
+    iter,
     path::Path,
     sync::LazyLock,
 };

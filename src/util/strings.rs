@@ -1,4 +1,4 @@
-use core::error::Error;
+use std::error::Error;
 
 pub fn unescape<const X: bool>(input: &str) -> Result<String, Box<dyn Error>> {
     let mut output = String::with_capacity(input.len());

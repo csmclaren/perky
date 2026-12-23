@@ -1,6 +1,9 @@
-use core::fmt::{self, Display};
-
-use std::{collections::HashSet, io, sync::LazyLock};
+use std::{
+    collections::HashSet,
+    fmt::{self, Display},
+    io,
+    sync::LazyLock,
+};
 
 use strum::{EnumCount, VariantNames};
 
