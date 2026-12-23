@@ -81,23 +81,23 @@ Perky's unique feature is a high-performance, parallelized, and permutation-base
 
 ## Features
 
-- 🔧 Customizable input
+- Customizable input
 
   Specify your layout, key assignments, and the n‑gram frequency data to be used for analysis. Defaults are included to get you started quickly.
 
-- ⚖️ Comprehensive scoring engine
+- Comprehensive scoring engine
 
   Evaluate your layout using a wide range of [metrics](#metrics). Scores are calculated based on digit (finger or thumb) movement and n‑gram frequency data, reflecting real-world usage patterns.
 
-- 🔢 High-performance permutation engine
+- High-performance permutation engine
 
   (Optionally) use placeholders for certain key assignments and provide the set of characters that should be assigned to those and Perky will permute all possibilities, ranking the (potentially trillions of) records according to your desired metric.
 
-- 🎯 Expressive sorting, filtering, and selection
+- Expressive sorting, filtering, and selection
 
   Sort records by one or more metrics (each in ascending or descending order), filter by multiple criteria using a built-in mini-language, and select a specific subset for output.
 
-- 📈 Rich output
+- Rich output
 
   Export human-readable (and colourful) text or structured [JSON](https://ecma-international.org/publications-and-standards/standards/ecma-404/), with optional metadata, details, and summaries.
 
