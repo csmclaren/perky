@@ -467,13 +467,13 @@ impl Display for ParseError {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         match self {
             ParseError::ChainedNonAssociative(kind) => {
-                write!(f, "chained non-associative operator in {kind} expression")
+                write!(f, "Chained non-associative operator in {kind} expression")
             }
-            ParseError::EmptyInput => write!(f, "empty input"),
-            ParseError::InvalidNumber(s) => write!(f, "invalid number: '{s}'"),
-            ParseError::UnexpectedEoi => write!(f, "unexpected end of input"),
-            ParseError::UnexpectedToken(token) => write!(f, "unexpected token: '{token}'"),
-            ParseError::UnmatchedParenthesis => write!(f, "unmatched parenthesis"),
+            ParseError::EmptyInput => write!(f, "Empty input"),
+            ParseError::InvalidNumber(s) => write!(f, "Invalid number: '{s}'"),
+            ParseError::UnexpectedEoi => write!(f, "Unexpected end of input"),
+            ParseError::UnexpectedToken(token) => write!(f, "Unexpected token: '{token}'"),
+            ParseError::UnmatchedParenthesis => write!(f, "Unmatched parenthesis"),
         }
     }
 }
@@ -490,9 +490,9 @@ pub enum EvalError {
 impl Display for EvalError {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         match self {
-            EvalError::DivisionByZero => write!(f, "division by zero"),
-            EvalError::TypeMismatch => write!(f, "type mismatch"),
-            EvalError::UndefinedVariable(name) => write!(f, "undefined variable: {}", name),
+            EvalError::DivisionByZero => write!(f, "Division by zero"),
+            EvalError::TypeMismatch => write!(f, "Type mismatch"),
+            EvalError::UndefinedVariable(name) => write!(f, "Undefined variable: '{name}'"),
         }
     }
 }

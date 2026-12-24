@@ -119,7 +119,7 @@ pub fn convert_vec_opt_to_array<const N: usize, T: Default + Copy>(
             let len = vec.len();
             if len > N {
                 Err(format!(
-                    "Vector contains {len} elements. expected {N} or fewer"
+                    "Vector contains {len} elements: expected {N} or fewer"
                 ))?
             }
             array[..len].copy_from_slice(&vec);

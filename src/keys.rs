@@ -47,7 +47,7 @@ impl TryFrom<&Value> for Key {
             String(s) if s.chars().any(|ch| ('\x01'..='\x03').contains(&ch)) => Err(format!(
                 "Invalid key string '{}': \
                  expected a single ASCII character, and the control characters \
-                 SOH, STX, and ETX are reserved.",
+                 SOH, STX, and ETX are reserved",
                 s
             ))?,
             String(s) => Byte(s.as_bytes()[0]),

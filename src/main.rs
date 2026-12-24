@@ -67,7 +67,7 @@ struct Cli {
 
     /// Path to key table file. [default: 'default.kt.json']
     ///
-    /// This must be a valid JSON file in the key table format
+    /// This must be a valid JSON file in the key table format.
     #[arg(short, long = "key-table", value_name = "FPATH")]
     key_table_fpath: Option<PathBuf>,
 
@@ -199,7 +199,7 @@ struct Cli {
 
     /// Maximum number of records to print.
     ///
-    /// This is similar to max_records, but occurs after sorting, filtering, and selecting.
+    /// This is similar to '--max-records', but occurs after sorting, filtering, and selecting.
     #[arg(long)]
     max_selections: Option<usize>,
 
@@ -487,7 +487,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             let s = unescape::<true>(s).map_err(|e| format!("Invalid -1 argument: {}", e))?;
             if !s.is_ascii() || s.chars().any(|ch| ('\x01'..='\x03').contains(&ch)) {
                 Err(
-                    "Invalid -1 argument: Characters must be ASCII, and the control characters SOH, STX, and ETX are reserved.",
+                    "Invalid -1 argument: characters must be ASCII, and the control characters SOH, STX, and ETX are reserved",
                 )?;
             }
             Some(s.into_bytes())
@@ -500,7 +500,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             let s = unescape::<true>(s).map_err(|e| format!("Invalid -2 argument: {}", e))?;
             if !s.is_ascii() || s.chars().any(|ch| ('\x01'..='\x03').contains(&ch)) {
                 Err(
-                    "Invalid -2 argument: Characters must be ASCII, and the control characters SOH, STX, and ETX are reserved.",
+                    "Invalid -2 argument: characters must be ASCII, and the control characters SOH, STX, and ETX are reserved",
                 )?;
             }
             Some(s.into_bytes())
@@ -513,7 +513,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             let s = unescape::<true>(s).map_err(|e| format!("Invalid -3 argument: {}", e))?;
             if !s.is_ascii() || s.chars().any(|ch| ('\x01'..='\x03').contains(&ch)) {
                 Err(
-                    "Invalid -3 argument: Characters must be ASCII, and the control characters SOH, STX, and ETX are reserved.",
+                    "Invalid -3 argument: characters must be ASCII, and the control characters SOH, STX, and ETX are reserved",
                 )?;
             }
             Some(s.into_bytes())
