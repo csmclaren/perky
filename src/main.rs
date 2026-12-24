@@ -425,7 +425,7 @@ fn run() -> Result<(), Box<dyn Error>> {
     let mut layout_table =
         LayoutTable::<C, R>::read_from_path(&layout_table_fpath).map_err(|e| {
             format!(
-                "Failed to load file '{}': {e}",
+                "Failed to load file '{}': {e}. Provide a layout table via '-l'",
                 layout_table_fpath.display()
             )
         })?;
@@ -434,8 +434,12 @@ fn run() -> Result<(), Box<dyn Error>> {
         .key_table_fpath
         .unwrap_or_else(|| PathBuf::from("default.kt.json"));
 
-    let key_table = KeyTable::read_from_path(&key_table_fpath)
-        .map_err(|e| format!("Failed to load file '{}': {e}", key_table_fpath.display()))?;
+    let key_table = KeyTable::read_from_path(&key_table_fpath).map_err(|e| {
+        format!(
+            "Failed to load file '{}': {e}. Provide a key table via '-k'",
+            key_table_fpath.display()
+        )
+    })?;
 
     let unigram_table_fpath_opt = cli.unigram_table_fpath;
     let bigram_table_fpath_opt = cli.bigram_table_fpath;
