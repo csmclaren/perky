@@ -923,7 +923,12 @@ fn run() -> Result<(), Box<dyn Error>> {
                 writeln!(stdout)?;
                 metadata.write_styled(&mut stdout)?;
             }
-            let unigram_table_normalized = match unigram_table.iter().copied().max() {
+            let max_opt = records
+                .iter()
+                .flat_map(|record| record.key_table_matrix.as_flattened())
+                .map(|&byte| unigram_table[byte as usize])
+                .max();
+            let unigram_table_normalized = match max_opt {
                 None | Some(0) => [0.0; 1 << 8],
                 Some(max) => array::from_fn(|i| unigram_table[i] as f64 / max as f64),
             };
