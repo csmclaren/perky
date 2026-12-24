@@ -390,6 +390,8 @@ To override the default unigram, bigram, or trigram tables, specify the followin
 - `--bigram-table <FPATH>` or `-b <FPATH>`
 - `--trigram-table <FPATH>` or `-t <FPATH>`
 
+This allows you to tailor the analysis to a specific corpus, domain, or language.
+
 For example, to override all three tables to the (included) uppercase tables in charfreq-linux (representing n‑gram frequency in the Linux source code):
 
 ``` sh
@@ -563,6 +565,8 @@ A metric is scored as follows:
 - The numbers of occurrences are summed to provide the raw frequency-based score for that metric.
 - The key combinations are also used to produce an effort factor. This is a function of distance between keys in the layout table and is used for weighting key combinations based on the relative physical effort. The raw frequency-based score is multiplied by the effort factor to produce the effort-weighted score.
 - Both of the raw frequency-based and effort-weighted scores are then represented as a percentage of the sum of n‑gram occurrences and the effort-weighted sum of n‑gram occurrences, respectively.
+
+> Note: Percentages are relative to the n‑grams that can be typed using the key table, not to the whole n‑gram table. N‑grams that use the same key more than once, such as "LL" or "ERE", are not counted.
 
 All metrics are deterministic given the same inputs.
 

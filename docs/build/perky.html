@@ -589,6 +589,7 @@ TOTALS: 1893998506314, 4493113390239</code></pre>
 <li><code>--bigram-table &lt;FPATH&gt;</code> or <code>-b &lt;FPATH&gt;</code></li>
 <li><code>--trigram-table &lt;FPATH&gt;</code> or <code>-t &lt;FPATH&gt;</code></li>
 </ul>
+<p>This allows you to tailor the analysis to a specific corpus, domain, or language.</p>
 <p>For example, to override all three tables to the (included) uppercase tables in charfreq-linux (representing n‑gram frequency in the Linux source code):</p>
 <div class="sourceCode" id="cb15"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">perky</span> <span class="dt">\</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-l</span> examples/docs/example.lt.json <span class="dt">\</span></span>
@@ -846,6 +847,9 @@ ING 21289988294</code></pre>
 <li>The key combinations are also used to produce an effort factor. This is a function of distance between keys in the layout table and is used for weighting key combinations based on the relative physical effort. The raw frequency-based score is multiplied by the effort factor to produce the effort-weighted score.</li>
 <li>Both of the raw frequency-based and effort-weighted scores are then represented as a percentage of the sum of n‑gram occurrences and the effort-weighted sum of n‑gram occurrences, respectively.</li>
 </ul>
+<blockquote>
+<p>Note: Percentages are relative to the n‑grams that can be typed using the key table, not to the whole n‑gram table. N‑grams that use the same key more than once, such as &quot;LL&quot; or &quot;ERE&quot;, are not counted.</p>
+</blockquote>
 <p>All metrics are deterministic given the same inputs.</p>
 <h4 id="summary-report">Summary report</h4>
 <p>A summary report is a table showing the scores for each metric. The scores are grouped by the type of metric - unigram, bigram, and trigram - and the header of each group is <code>Unigram summaries</code>, <code>Bigram summaries</code>, and <code>Trigram summaries</code>, respectively. Each row contains the following columns:</p>
