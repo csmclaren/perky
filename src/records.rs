@@ -151,11 +151,6 @@ impl Record {
                 // contained no n-gram data. in this case, the symbol has no value and is not
                 // added to the symbol table.
                 //
-                // TODO
-                // attempting to use this symbol will result in an 'undefined variable' error,
-                // which is somewhat misleading as to its root cause. perhaps this could be
-                // improved.
-                //
                 calculate_perc(measurement.sum_by_weight(weight), denominator)
                     .map(|perc| (metric.to_string().to_lowercase(), Value::Number(perc)))
             })
@@ -306,7 +301,7 @@ pub fn filter_records(
     records: Vec<Record>,
     filters: &[Expression],
     weight: Weight,
-) -> Result<Vec<Record>, EvalError> {
+) -> Result<Vec<Record>, String> {
     records
         .into_iter()
         .filter_map(|mut record| {
@@ -318,7 +313,13 @@ pub fn filter_records(
                         Ok(Number(0.0)) => return None,
                         Ok(Boolean(false)) => return None,
                         Ok(_) => continue,
-                        Err(e) => return Some(Err(e)),
+                        Err(EvalError::UndefinedVariable(name)) => {
+                            return Some(Err(format!(
+                                "Cannot filter by '{name}': \
+                                 the n-gram table has no data for the key table"
+                            )));
+                        }
+                        Err(e) => return Some(Err(e.to_string())),
                     }
                 }
             }
