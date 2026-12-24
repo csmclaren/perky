@@ -7,6 +7,7 @@ use std::{
     iter,
     ops::RangeInclusive,
     path::{Path, PathBuf},
+    process::ExitCode,
     sync::{Arc, Mutex},
     time::{Duration, Instant},
 };
@@ -40,7 +41,7 @@ use perky::{
         score_tfs_without_details_unsafe, score_ufs, score_ufs_without_details_unsafe,
     },
     ui::{self, styles::WriteStyled},
-    util::{signals::ignore_sigpipe, strings::unescape, threads::throttle},
+    util::{io::is_broken_pipe, strings::unescape, threads::throttle},
     weights,
     writers::{write_progress, write_records_json, write_records_text},
 };
@@ -410,9 +411,7 @@ impl From<&Weight> for weights::Weight {
     }
 }
 
-fn main() -> Result<(), Box<dyn Error>> {
-    ignore_sigpipe();
-
+fn run() -> Result<(), Box<dyn Error>> {
     // Argument parsing
 
     let cli = Cli::parse();
@@ -942,4 +941,15 @@ fn main() -> Result<(), Box<dyn Error>> {
     }?;
 
     Ok(())
+}
+
+fn main() -> ExitCode {
+    match run() {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) if is_broken_pipe(e.as_ref()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("Error: {e:?}");
+            ExitCode::FAILURE
+        }
+    }
 }
