@@ -757,8 +757,8 @@ On the test machine, for example, the efficiency (i.e., effective throughput) is
 
 In its quest to brute-force all possibilities, Perky will happily consume 100% of your CPU across all logical cores. You can ask it to chill out a bit (without reducing the total number of permutations) in two ways:
 
-- Have each thread yield by a given number of nanoseconds using the argument `-—sleep-ns <SLEEP_NS>`
-- Limit the number of threads using `-—threads <THREADS>`
+- Have each thread yield by a given number of nanoseconds using the argument `--sleep-ns <SLEEP_NS>`
+- Limit the number of threads using `--threads <THREADS>`
 
 Modern CPUs have very sophisticated power and thermal management subsystems, so it's difficult to assess which option is better, but the former may help distribute the thermal load more evenly across your CPU's die. How much time should you yield? On the test machine, yielding for 50,000 nanoseconds (`--sleep-ns 50000`) is sufficient to drop the CPU usage to about two-thirds, which is typically sufficient to keep those annoying fans off.
 
@@ -841,8 +841,8 @@ The filter expression language supports:
 - Negation operator: `-`
 - Arithmetic operators: `+`, `-`, `*`, `/`
 - Comparison operators: `==`, `!=`, `<`, `<=`, `>`, and `>=`
-- Logical operators: `&` (AND), `|` (OR), and `!` (NOT)
-- Parentheses (to control order of evaluation): e.g., `(irb > 5 | orb > 5) & sfb < 2`
+- Logical operators: `&&` (AND), `||` (OR), and `!` (NOT)
+- Parentheses (to control order of evaluation): e.g., `(irb > 5 || orb > 5) && sfb < 2`
 
 A metric name evaluates to its raw or effort-weighted score, depending on the value of `--weight`, expressed as a percentage.
 
@@ -857,12 +857,12 @@ You may specify `--filter` multiple times, in which case all must evaluate to tr
 | 3 Term        | `+`, `-`             |
 | 4 Relational  | `<`, `<=`, `>`, `>=` |
 | 5 Equality    | `==`, `!=`           |
-| 6 Logical AND | `&`                  |
-| 7 Logical OR  | <code>\|</code>      |
+| 6 Logical AND | `&&`                 |
+| 7 Logical OR  | <code>\|\|</code>    |
 
 ##### Examples
 
-To retain only those records where the left and right hand efforts are within 5% of even, specify `--filter "lh >= 45 & lh <= 55"`
+To retain only those records where the left and right hand efforts are within 5% of even, specify `--filter "lh >= 45 && lh <= 55"`
 
 #### Selecting
 
@@ -950,7 +950,7 @@ By default, Perky will output text, which is easy to read. This is equivalent to
 
 Perky can also output [JSON](https://ecma-international.org/publications-and-standards/standards/ecma-404/), which is easy to analyze programmatically. For JSON output, specify `--format json`.
 
-For the text format, output can be styled using colours and text effects to improve readability by specifying `--style <STYLE>`. By default, output will be styled when printed to a terminal but not when piped or redirected (equivalent to `--style auto`). To always style text (including when the output is piped or redirected), specify `--style always`. To never style text, specify `--style never`.
+For the text format, output can be styled using colours and text effects to improve readability by specifying `--style <STYLE>`. By default, output will be styled when printed to a terminal but not when piped or redirected (equivalent to `--style auto`). To always style text (including when the output is piped or redirected), specify `--style on`. To never style text, specify `--style off`.
 
 When styles are enabled, key tables will be printed in colour, representing the relative unigram frequency for that key. Bright red indicates the highest frequency and darker, desaturated red represents the frequency.
 

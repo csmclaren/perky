@@ -1045,8 +1045,8 @@ TOTALS: 1893998506314, 4307952135713</code></pre>
 <p>On the test machine, for example, the efficiency (i.e., effective throughput) is in the sub-10ns range per permutation. For example, a permutation region of size 10 will have 10! (read as &quot;10 <a href="https://en.wikipedia.org/wiki/Factorial">factorial</a>&quot;) or 3,628,800 possible permutations. At ~10ns/permutation, Perky will require only 36 ms to score all permutations.</p>
 <p>In its quest to brute-force all possibilities, Perky will happily consume 100% of your CPU across all logical cores. You can ask it to chill out a bit (without reducing the total number of permutations) in two ways:</p>
 <ul>
-<li>Have each thread yield by a given number of nanoseconds using the argument <code>-—sleep-ns &lt;SLEEP_NS&gt;</code></li>
-<li>Limit the number of threads using <code>-—threads &lt;THREADS&gt;</code></li>
+<li>Have each thread yield by a given number of nanoseconds using the argument <code>--sleep-ns &lt;SLEEP_NS&gt;</code></li>
+<li>Limit the number of threads using <code>--threads &lt;THREADS&gt;</code></li>
 </ul>
 <p>Modern CPUs have very sophisticated power and thermal management subsystems, so it&#39;s difficult to assess which option is better, but the former may help distribute the thermal load more evenly across your CPU&#39;s die. How much time should you yield? On the test machine, yielding for 50,000 nanoseconds (<code>--sleep-ns 50000</code>) is sufficient to drop the CPU usage to about two-thirds, which is typically sufficient to keep those annoying fans off.</p>
 <h5 id="examples-7">Examples</h5>
@@ -1153,8 +1153,8 @@ TOTALS: 1893998506314, 4307952135713</code></pre>
 <li>Negation operator: <code>-</code></li>
 <li>Arithmetic operators: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code></li>
 <li>Comparison operators: <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, and <code>&gt;=</code></li>
-<li>Logical operators: <code>&amp;</code> (AND), <code>|</code> (OR), and <code>!</code> (NOT)</li>
-<li>Parentheses (to control order of evaluation): e.g., <code>(irb &gt; 5 | orb &gt; 5) &amp; sfb &lt; 2</code></li>
+<li>Logical operators: <code>&amp;&amp;</code> (AND), <code>||</code> (OR), and <code>!</code> (NOT)</li>
+<li>Parentheses (to control order of evaluation): e.g., <code>(irb &gt; 5 || orb &gt; 5) &amp;&amp; sfb &lt; 2</code></li>
 </ul>
 <p>A metric name evaluates to its raw or effort-weighted score, depending on the value of <code>--weight</code>, expressed as a percentage.</p>
 <p>You may specify <code>--filter</code> multiple times, in which case all must evaluate to true for a record to be retained.</p>
@@ -1189,16 +1189,16 @@ TOTALS: 1893998506314, 4307952135713</code></pre>
 </tr>
 <tr>
 <td>6 Logical AND</td>
-<td><code>&amp;</code></td>
+<td><code>&amp;&amp;</code></td>
 </tr>
 <tr>
 <td>7 Logical OR</td>
-<td><code>|</code></td>
+<td><code>||</code></td>
 </tr>
 </tbody>
 </table>
 <h5 id="examples-10">Examples</h5>
-<p>To retain only those records where the left and right hand efforts are within 5% of even, specify <code>--filter &quot;lh &gt;= 45 &amp; lh &lt;= 55&quot;</code></p>
+<p>To retain only those records where the left and right hand efforts are within 5% of even, specify <code>--filter &quot;lh &gt;= 45 &amp;&amp; lh &lt;= 55&quot;</code></p>
 <h4 id="selecting">Selecting</h4>
 <p>Selection allows you to extract specific records from the filtered set. By default, all records are selected.</p>
 <h5 id="syntax-2">Syntax</h5>
@@ -1272,7 +1272,7 @@ TOTALS: 1893998506314, 4307952135713</code></pre>
 <h4 id="format-3">Format</h4>
 <p>By default, Perky will output text, which is easy to read. This is equivalent to specifying <code>--format text</code>.</p>
 <p>Perky can also output <a href="https://ecma-international.org/publications-and-standards/standards/ecma-404/">JSON</a>, which is easy to analyze programmatically. For JSON output, specify <code>--format json</code>.</p>
-<p>For the text format, output can be styled using colours and text effects to improve readability by specifying <code>--style &lt;STYLE&gt;</code>. By default, output will be styled when printed to a terminal but not when piped or redirected (equivalent to <code>--style auto</code>). To always style text (including when the output is piped or redirected), specify <code>--style always</code>. To never style text, specify <code>--style never</code>.</p>
+<p>For the text format, output can be styled using colours and text effects to improve readability by specifying <code>--style &lt;STYLE&gt;</code>. By default, output will be styled when printed to a terminal but not when piped or redirected (equivalent to <code>--style auto</code>). To always style text (including when the output is piped or redirected), specify <code>--style on</code>. To never style text, specify <code>--style off</code>.</p>
 <p>When styles are enabled, key tables will be printed in colour, representing the relative unigram frequency for that key. Bright red indicates the highest frequency and darker, desaturated red represents the frequency.</p>
 <p>For JSON format, <code>--style &lt;STYLE&gt;</code> is ignored.</p>
 <p>With the exception of the colouring of the key tables in text format, both formats output the same information.</p>
