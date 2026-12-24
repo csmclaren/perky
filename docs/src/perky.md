@@ -483,7 +483,7 @@ Each of these metrics are self-explanatory from the description: they measure th
 ###### Red - Redirect Trigram
 
 - All three keys are pressed by the same hand but by different digits
-- The columns of all three keys are different but do not strictly increase or decrease
+- The column of the second key is either to the left or to the right of the columns of both other keys
 
 ###### Rol - Roll Trigram
 
