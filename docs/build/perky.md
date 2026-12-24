@@ -158,7 +158,7 @@ Then choose one or more of the following options based on the type of installati
 
 This document refers to example files and resource files that are part of the [official repository](https://github.com/csmclaren/perky) but are not included when installing from [crates.io](https://crates.io/crates/perky).
 
-If you installed the binary from source, you already have these files. Otherwise, download and extract the [source archive](https://github.com/csmclaren/perky/archive/refs/tags/v0.2.0.tar.gz) for version 0.2.0.
+If you installed the binary from source, you already have these files. Otherwise, download and extract the [source archive](https://github.com/csmclaren/perky/archive/refs/tags/v0.3.0.tar.gz) for version 0.3.0.
 
 Any references to example files or resource files in this document assume the `examples` and `resources` directories are in the current working directory.
 
@@ -168,7 +168,7 @@ To include Perky as a library in your own Rust project, add the following to you
 
 ``` toml
 [dependencies]
-perky = "0.2.0"
+perky = "0.3.0"
 ```
 
 ## Usage
