@@ -1,4 +1,5 @@
 use std::{
+    cmp::Ordering,
     collections::VecDeque,
     error::Error,
     sync::{Arc, Mutex, atomic},
@@ -31,25 +32,22 @@ fn calculate_threshold(goal: Goal, best: u64, tolerance: f64) -> u64 {
 }
 
 #[inline]
-fn drop_above_threshold<const C: usize, const R: usize>(
-    deque: &mut VecDeque<(u64, u64, [[u8; C]; R])>,
-    threshold: u64,
-) {
-    while let Some((score, _, _)) = deque.front() {
-        if *score <= threshold {
-            break;
-        }
-        deque.pop_front();
+fn compare_scores(goal: Goal, a: u64, b: u64) -> Ordering {
+    use Goal::*;
+    match goal {
+        Max => b.cmp(&a),
+        Min => a.cmp(&b),
     }
 }
 
 #[inline]
-fn drop_below_threshold<const C: usize, const R: usize>(
+fn drop_beyond_threshold<const C: usize, const R: usize>(
     deque: &mut VecDeque<(u64, u64, [[u8; C]; R])>,
+    goal: Goal,
     threshold: u64,
 ) {
     while let Some((score, _, _)) = deque.back() {
-        if *score >= threshold {
+        if compare_scores(goal, *score, threshold).is_le() {
             break;
         }
         deque.pop_back();
@@ -59,14 +57,14 @@ fn drop_below_threshold<const C: usize, const R: usize>(
 #[inline]
 fn insert_sorted<const C: usize, const R: usize>(
     deque: &mut VecDeque<(u64, u64, [[u8; C]; R])>,
+    goal: Goal,
     score: u64,
     index: u64,
     matrix: [[u8; C]; R],
 ) {
-    let pos = match deque.binary_search_by(|(s, i, _)| match s.cmp(&score).reverse() {
-        std::cmp::Ordering::Equal => i.cmp(&index),
-        other => other,
-    }) {
+    let pos = match deque
+        .binary_search_by(|(s, i, _)| compare_scores(goal, *s, score).then(i.cmp(&index)))
+    {
         Ok(i) => i + 1,
         Err(i) => i,
     };
@@ -80,24 +78,10 @@ fn insert_sorted<const C: usize, const R: usize>(
 #[inline]
 fn truncate<const C: usize, const R: usize>(
     deque: &mut VecDeque<(u64, u64, [[u8; C]; R])>,
-    goal: Goal,
     max_records_opt: Option<u64>,
 ) {
     if let Some(max_records) = max_records_opt {
-        let max_records = max_records as usize;
-        use Goal::*;
-        match goal {
-            Max => {
-                deque.truncate(max_records);
-            }
-            Min => {
-                let length = deque.len();
-                if length <= max_records {
-                    return;
-                }
-                deque.drain(..(length - max_records));
-            }
-        }
+        deque.truncate(max_records as usize);
     }
 }
 
@@ -114,30 +98,14 @@ fn consider_record<const C: usize, const R: usize>(
     best_score: &mut u64,
     threshold_score: &mut u64,
 ) {
-    use Goal::*;
-    match goal {
-        Max => {
-            if score > *best_score {
-                *best_score = score;
-                *threshold_score = calculate_threshold(goal, *best_score, tolerance);
-                drop_below_threshold(records, *threshold_score);
-            }
-            if score >= *threshold_score {
-                insert_sorted(records, score, index, matrix);
-                truncate(records, goal, max_records_opt);
-            }
-        }
-        Min => {
-            if score < *best_score {
-                *best_score = score;
-                *threshold_score = calculate_threshold(goal, *best_score, tolerance);
-                drop_above_threshold(records, *threshold_score);
-            }
-            if score <= *threshold_score {
-                insert_sorted(records, score, index, matrix);
-                truncate(records, goal, max_records_opt);
-            }
-        }
+    if compare_scores(goal, score, *best_score).is_lt() {
+        *best_score = score;
+        *threshold_score = calculate_threshold(goal, *best_score, tolerance);
+        drop_beyond_threshold(records, goal, *threshold_score);
+    }
+    if compare_scores(goal, score, *threshold_score).is_le() {
+        insert_sorted(records, goal, score, index, matrix);
+        truncate(records, max_records_opt);
     }
 }
 
@@ -308,32 +276,14 @@ pub fn permute_and_substitute<const C: usize, const R: usize, const N: usize>(
             },
             |(records_1, best_score_1, threshold_score_1),
              (records_2, best_score_2, threshold_score_2)| {
-                let (mut left, mut right, best_score, threshold_score) = match goal {
-                    Max => {
-                        if best_score_1 >= best_score_2 {
-                            (records_1, records_2, best_score_1, threshold_score_1)
-                        } else {
-                            (records_2, records_1, best_score_2, threshold_score_2)
-                        }
-                    }
-                    Min => {
-                        if best_score_1 <= best_score_2 {
-                            (records_1, records_2, best_score_1, threshold_score_1)
-                        } else {
-                            (records_2, records_1, best_score_2, threshold_score_2)
-                        }
-                    }
-                };
-                match goal {
-                    Max => {
-                        drop_below_threshold(&mut left, threshold_score);
-                        drop_below_threshold(&mut right, threshold_score);
-                    }
-                    Min => {
-                        drop_above_threshold(&mut left, threshold_score);
-                        drop_above_threshold(&mut right, threshold_score);
-                    }
-                }
+                let (mut left, mut right, best_score, threshold_score) =
+                    if compare_scores(goal, best_score_1, best_score_2).is_le() {
+                        (records_1, records_2, best_score_1, threshold_score_1)
+                    } else {
+                        (records_2, records_1, best_score_2, threshold_score_2)
+                    };
+                drop_beyond_threshold(&mut left, goal, threshold_score);
+                drop_beyond_threshold(&mut right, goal, threshold_score);
                 let mut merged: VecDeque<(u64, u64, [[u8; C]; R])> =
                     VecDeque::with_capacity(max_records_opt.unwrap_or(0) as usize);
                 let max_records_opt = max_records_opt.map(|max_records| max_records as usize);
@@ -345,7 +295,7 @@ pub fn permute_and_substitute<const C: usize, const R: usize, const N: usize>(
                     }
                     let (s1, i1, _) = *left.front().unwrap();
                     let (s2, i2, _) = *right.front().unwrap();
-                    if (s1 > s2) || (s1 == s2 && i1 <= i2) {
+                    if compare_scores(goal, s1, s2).then(i1.cmp(&i2)).is_le() {
                         let item = left.pop_front().unwrap();
                         merged.push_back(item);
                     } else {
