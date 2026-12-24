@@ -114,39 +114,3 @@ pub fn index_to_permutation_in_place<const N: usize, T: Copy + Default>(
         }
     }
 }
-
-pub fn generate_permutations<const N: usize, T>(
-    array: [T; N],
-    callback: impl FnMut(&[T; N]) -> bool,
-) {
-    generate_permutations_to_limit(array, N, callback);
-}
-
-pub fn generate_permutations_to_limit<const N: usize, T>(
-    mut array: [T; N],
-    limit: usize,
-    mut callback: impl FnMut(&[T; N]) -> bool,
-) {
-    fn permute<const N: usize, T>(
-        slice: &mut [T; N],
-        start: usize,
-        limit: usize,
-        callback: &mut impl FnMut(&[T; N]) -> bool,
-    ) -> bool {
-        if start == limit {
-            return callback(slice);
-        }
-        for i in start..limit {
-            slice.swap(start, i);
-            if !permute(slice, start + 1, limit, callback) {
-                slice.swap(start, i);
-                return false;
-            }
-            slice.swap(start, i);
-        }
-        true
-    }
-
-    let limit = limit.min(N);
-    permute(&mut array, 0, limit, &mut callback);
-}

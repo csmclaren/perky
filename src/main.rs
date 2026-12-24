@@ -150,14 +150,6 @@ struct Cli {
     #[arg(long, default_value_t = 10000)]
     max_records: u32,
 
-    /// Use parallel execution algorithm.
-    ///
-    /// Setting this to false will force the use of a specialized
-    /// single-threaded algorithm. This is not equivalent to --threads 1
-    /// (which uses the parallel execution algorithm, but for a single thread).
-    #[arg(long, action = ArgAction::Set, hide = true, default_value_t = true)]
-    parallelize: bool,
-
     /// Number of nanoseconds to yield threads per permutation batch.
     #[arg(long, default_value_t = 0)]
     sleep_ns: u64,
@@ -612,8 +604,6 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     let max_records_opt = Some(cli.max_records);
 
-    let parallelize = cli.parallelize;
-
     let sleep_ns = cli.sleep_ns;
 
     let threads = cli.threads;
@@ -753,7 +743,6 @@ fn main() -> Result<(), Box<dyn Error>> {
             tolerance,
             max_permutations_opt,
             max_records_opt,
-            parallelize,
             sleep_ns,
         )?;
 

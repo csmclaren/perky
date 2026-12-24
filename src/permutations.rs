@@ -10,7 +10,7 @@ use rayon::iter::{IntoParallelIterator, ParallelIterator};
 
 use crate::{
     goals::Goal,
-    util::math::{factorial, generate_permutations_to_limit, index_to_permutation_in_place},
+    util::math::{factorial, index_to_permutation_in_place},
 };
 
 pub type Matrices<const C: usize, const R: usize> = Vec<[[u8; C]; R]>;
@@ -172,68 +172,8 @@ pub fn permute_and_substitute<const C: usize, const R: usize, const N: usize>(
     tolerance: f64,
     max_permutations_opt: Option<u64>,
     max_records_opt: Option<u32>,
-    parallelize: bool,
     sleep_ns: u64,
 ) -> Result<(u64, bool, Matrices<C, R>, bool), Box<dyn Error>> {
-    let max_records_opt = max_records_opt.map(|max_records: u32| max_records as u64 + 1);
-    let result = if parallelize {
-        permute_and_substitute_parallel(
-            matrix,
-            region1,
-            region2,
-            region3,
-            progress_fn,
-            scoring_fn,
-            goal,
-            tolerance,
-            max_permutations_opt,
-            max_records_opt,
-            sleep_ns,
-        )
-    } else {
-        permute_and_substitute_sequential(
-            matrix,
-            region1,
-            region2,
-            region3,
-            progress_fn,
-            scoring_fn,
-            goal,
-            tolerance,
-            max_permutations_opt,
-            max_records_opt,
-            sleep_ns,
-        )
-    };
-    result.map(
-        |(total_permutations, permutations_truncated, mut records)| {
-            let records_truncated = max_records_opt.is_some_and(|max_records| {
-                records.len() as u64 >= max_records && records.pop().is_some()
-            });
-            (
-                total_permutations,
-                permutations_truncated,
-                records,
-                records_truncated,
-            )
-        },
-    )
-}
-
-#[allow(clippy::too_many_arguments)]
-fn permute_and_substitute_parallel<const C: usize, const R: usize, const N: usize>(
-    matrix: &[[u8; C]; R],
-    region1: ([u8; N], usize, &[(usize, usize)]),
-    region2: ([u8; N], usize, &[(usize, usize)]),
-    region3: ([u8; N], usize, &[(usize, usize)]),
-    progress_fn: impl FnMut(u64, bool) -> bool + Send + Sync,
-    scoring_fn: impl Fn(&[[u8; C]; R]) -> u64 + Sync,
-    goal: Goal,
-    tolerance: f64,
-    max_permutations_opt: Option<u64>,
-    max_records_opt: Option<u64>,
-    sleep_ns: u64,
-) -> Result<(u64, bool, Matrices<C, R>), Box<dyn Error>> {
     const BATCH: u64 = 1000;
     use Goal::*;
     let initial_score = match goal {
@@ -241,6 +181,7 @@ fn permute_and_substitute_parallel<const C: usize, const R: usize, const N: usiz
         Min => u64::MAX,
     };
     let tolerance = tolerance.clamp(0.0, 1.0);
+    let max_records_opt = max_records_opt.map(|max_records| max_records as u64 + 1);
     let (array1, length1, coordinates1) = region1;
     let (array2, length2, coordinates2) = region2;
     let (array3, length3, coordinates3) = region3;
@@ -442,99 +383,13 @@ fn permute_and_substitute_parallel<const C: usize, const R: usize, const N: usiz
     if let Ok(mut progress_fn) = progress_fn.lock() {
         progress_fn(n_permutations, true);
     }
-    let records: Matrices<C, R> = records.into_iter().map(|(_, _, m)| m).collect();
-    Ok((n_permutations, permutations_truncated, records))
-}
-
-#[allow(clippy::too_many_arguments)]
-fn permute_and_substitute_sequential<const C: usize, const R: usize, const N: usize>(
-    matrix: &[[u8; C]; R],
-    region1: ([u8; N], usize, &[(usize, usize)]),
-    region2: ([u8; N], usize, &[(usize, usize)]),
-    region3: ([u8; N], usize, &[(usize, usize)]),
-    mut progress_fn: impl FnMut(u64, bool) -> bool,
-    scoring_fn: impl Fn(&[[u8; C]; R]) -> u64,
-    goal: Goal,
-    tolerance: f64,
-    max_permutations_opt: Option<u64>,
-    max_records_opt: Option<u64>,
-    sleep_ns: u64,
-) -> Result<(u64, bool, Matrices<C, R>), Box<dyn Error>> {
-    const BATCH: u64 = 1000000;
-    use Goal::*;
-    let initial_score = match goal {
-        Max => 0,
-        Min => u64::MAX,
-    };
-    let tolerance = tolerance.clamp(0.0, 1.0);
-    let (array1, length1, coordinates1) = region1;
-    let (array2, length2, coordinates2) = region2;
-    let (array3, length3, coordinates3) = region3;
-    let length1 = length1.min(N);
-    let length2 = length2.min(N);
-    let length3 = length3.min(N);
-    let coordinates1 = &coordinates1[..length1];
-    let coordinates2 = &coordinates2[..length2];
-    let coordinates3 = &coordinates3[..length3];
-    let n1 = length1 as u64;
-    let n2 = length2 as u64;
-    let n3 = length3 as u64;
-    let total1 = factorial(n1);
-    let total2 = factorial(n2);
-    let total3 = factorial(n3);
-    let total_permutations = total1.saturating_mul(total2).saturating_mul(total3);
-    let max_permutations = max_permutations_opt.unwrap_or(u64::MAX);
-    let permutations_truncated = max_permutations < total_permutations;
-    let mut n_permutations = 0u64;
-    let mut records: VecDeque<(u64, u64, [[u8; C]; R])> =
-        VecDeque::with_capacity(max_records_opt.unwrap_or(0) as usize);
-    let mut best_score = initial_score;
-    let mut threshold_score = calculate_threshold(goal, best_score, tolerance);
-    let mut matrix = *matrix;
-    generate_permutations_to_limit::<N, u8>(array1, length1, |p1| {
-        generate_permutations_to_limit::<N, u8>(array2, length2, |p2| {
-            generate_permutations_to_limit::<N, u8>(array3, length3, |p3| {
-                if length1 > 0 {
-                    for (i, &(r, c)) in coordinates1.iter().enumerate() {
-                        matrix[r][c] = p1[i];
-                    }
-                }
-                if length2 > 0 {
-                    for (i, &(r, c)) in coordinates2.iter().enumerate() {
-                        matrix[r][c] = p2[i];
-                    }
-                }
-                if length3 > 0 {
-                    for (i, &(r, c)) in coordinates3.iter().enumerate() {
-                        matrix[r][c] = p3[i];
-                    }
-                }
-                let score = scoring_fn(&matrix);
-                consider_record(
-                    matrix,
-                    score,
-                    n_permutations,
-                    goal,
-                    tolerance,
-                    max_records_opt,
-                    &mut records,
-                    &mut best_score,
-                    &mut threshold_score,
-                );
-                n_permutations += 1;
-                if n_permutations.is_multiple_of(BATCH) {
-                    progress_fn(n_permutations, false);
-                }
-                if sleep_ns != 0 {
-                    sleep(Duration::from_nanos(sleep_ns));
-                }
-                n_permutations < max_permutations
-            });
-            n_permutations < max_permutations
-        });
-        n_permutations < max_permutations
-    });
-    progress_fn(n_permutations, true);
-    let records: Matrices<C, R> = records.into_iter().map(|(_, _, m)| m).collect();
-    Ok((n_permutations, permutations_truncated, records))
+    let mut records: Matrices<C, R> = records.into_iter().map(|(_, _, m)| m).collect();
+    let records_truncated = max_records_opt
+        .is_some_and(|max_records| records.len() as u64 >= max_records && records.pop().is_some());
+    Ok((
+        n_permutations,
+        permutations_truncated,
+        records,
+        records_truncated,
+    ))
 }
