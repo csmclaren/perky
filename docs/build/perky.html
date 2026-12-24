@@ -1123,11 +1123,11 @@ TOTALS: 1893998506314, 4307952135713</code></pre>
 <p>At this rate, to permute all 26 characters of the English alphabet in a single permutation region would require about 128 billion years (and our sun is <a href="https://www.space.com/14732-sun-burns-star-death.html">expected to die</a> in only 5 billion years!).</p>
 <p>It is clear that the practical limit for a permutation region is about 15, and for interactive analysis, about 13.</p>
 <h4 id="truncating">Truncating</h4>
-<p>The permutation process will retain up to 10,000 records <em>with identical scores</em> at any given time.</p>
+<p>The permutation process will retain up to 10,000 records at any given time. If there are more, it will retain those with the best scores.</p>
 <blockquote>
-<p>Note: This limit does not affect the number of permutations considered, only the number retained <em>simultaneously</em> (because their scores are identical).</p>
+<p>Note: This limit does not affect the number of permutations considered, only the number retained <em>simultaneously</em> (because their scores are identical or within the <a href="#tolerance">tolerance</a>).</p>
 </blockquote>
-<p>This limit helps prevent running out of memory or slowing down the sorting and filtering steps (explained in subsequent sections) in pathological cases where too many records have identical scores for a given metric.</p>
+<p>This limit helps prevent running out of memory or slowing down the sorting and filtering steps (explained in subsequent sections) in pathological cases where too many records have identical scores for a given metric or are within the tolerance.</p>
 <p>The default limit should be more than sufficient for most analyses, but you can increase (or decrease) it using <code>--max-records &lt;MAX_RECORDS&gt;</code>.</p>
 <h5 id="examples-8">Examples</h5>
 <p>To increase the truncation limit to 25,000, specify <code>--max-records 25000</code>.</p>

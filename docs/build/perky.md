@@ -854,11 +854,11 @@ It is clear that the practical limit for a permutation region is about 15, and f
 
 #### Truncating
 
-The permutation process will retain up to 10,000 records *with identical scores* at any given time.
+The permutation process will retain up to 10,000 records at any given time. If there are more, it will retain those with the best scores.
 
-> Note: This limit does not affect the number of permutations considered, only the number retained *simultaneously* (because their scores are identical).
+> Note: This limit does not affect the number of permutations considered, only the number retained *simultaneously* (because their scores are identical or within the [tolerance](#tolerance)).
 
-This limit helps prevent running out of memory or slowing down the sorting and filtering steps (explained in subsequent sections) in pathological cases where too many records have identical scores for a given metric.
+This limit helps prevent running out of memory or slowing down the sorting and filtering steps (explained in subsequent sections) in pathological cases where too many records have identical scores for a given metric or are within the tolerance.
 
 The default limit should be more than sufficient for most analyses, but you can increase (or decrease) it using `--max-records <MAX_RECORDS>`.
 
