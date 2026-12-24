@@ -602,20 +602,23 @@ Here is the summary report from the example in the [Introduction](#introduction)
     Rr ↓: 417275087248, 11.710%, 417275087248, 11.710%
     Rp ↓: 76112599849, 2.136%, 76112599849, 2.136%
     Rh ↑: 1471995431669, 41.308%, 1471995431669, 41.308%
+    TOTALS: 3563505777820, 3563505777820
 
     Bigram summaries:
-    Fsb ↓: 29561207813, 1.048%, 76155339763, 1.779%
-    Hsb ↓: 223473410253, 7.926%, 449964114055, 10.512%
-    Irb ↑: 107185097537, 3.801%, 107185097537, 2.504%
-    Lsb ↓: 195655811929, 6.939%, 490785251171, 11.465%
-    Orb ↑: 98315980469, 3.487%, 98315980469, 2.297%
-    Sfb ↓: 195686888871, 6.940%, 270316925501, 6.315%
+    Fsb ↓: 29561207813, 1.075%, 76155339763, 1.809%
+    Hsb ↓: 223473410253, 8.129%, 449964114055, 10.688%
+    Irb ↑: 107185097537, 3.899%, 107185097537, 2.546%
+    Lsb ↓: 195655811929, 7.117%, 490785251171, 11.658%
+    Orb ↑: 98315980469, 3.576%, 98315980469, 2.335%
+    Sfb ↓: 195686888871, 7.119%, 270316925501, 6.421%
+    TOTALS: 2748955989650, 4209833679358
 
     Trigram summaries:
-    Alt ↑: 547770117520, 26.108%, 547770117520, 11.662%
-    One ↑: 58813867491, 2.803%, 164484663333, 3.502%
-    Red ↓: 138042336404, 6.579%, 798736382372, 17.004%
-    Rol ↑: 783296865779, 37.333%, 1866401805671, 39.734%
+    Alt ↑: 547770117520, 28.921%, 547770117520, 12.191%
+    One ↑: 58813867491, 3.105%, 164484663333, 3.661%
+    Red ↓: 138042336404, 7.288%, 798736382372, 17.777%
+    Rol ↑: 783296865779, 41.357%, 1866401805671, 41.539%
+    TOTALS: 1893998506314, 4493113390239
 
 #### Detail reports
 
@@ -719,7 +722,7 @@ Perky will then output [metadata](#metadata) about its run, including the total 
 
 #### Examples
 
-In our QWERTY example from the [Introduction](#introduction) section, the same finger bigram score is 6.315%. Same finger bigrams are generally considered undesirable. Can we reduce this number by making a few changes? Let's permute the nine letters of the home row ("A", "S", "D", "F", "G", "H", "J", "K", and "L") by assigning them to permutation region 1.
+In our QWERTY example from the [Introduction](#introduction) section, the same finger bigram score is 6.421%. Same finger bigrams are generally considered undesirable. Can we reduce this number by making a few changes? Let's permute the nine letters of the home row ("A", "S", "D", "F", "G", "H", "J", "K", and "L") by assigning them to permutation region 1.
 
 [example-permuting.kt.json](../../examples/docs/example-permuting.kt.json):
 
@@ -747,11 +750,11 @@ perky \
   -w effort
 ```
 
-Perky will permute all 362,880, and in this case it has found a single record better than all others, one that reduces same finger bigrams from 6.315% to 4.590%.
+Perky will permute all 362,880, and in this case it has found a single record better than all others, one that reduces same finger bigrams from 6.421% to 4.667%.
 
 On the test machine, this permutation finished so quickly that it wasn't able to reach its top speed (which often can be lower than 10ns/permutation).
 
-    [████████████████████]  100.0%  362880 / 362880  0.2s  (~ 0.0s remaining)
+    [████████████████████]  100.0%  362880 / 362880  0.0s  (~ 0.0s remaining)
 
     layout table fpath:         "examples/docs/example.lt.json"
     key table fpath:            "examples/docs/example-permuting.kt.json"
@@ -775,8 +778,8 @@ On the test machine, this permutation finished so quickly that it wasn't able to
     permutations truncated:     false
     total records:              1
     records truncated:          false
-    elapsed duration:           207.337334ms
-    efficiency:                 571ns / permutation
+    elapsed duration:           23.628375ms
+    efficiency:                 65ns / permutation
     total unique records:       1
     total selected records:     1
 
@@ -1047,7 +1050,7 @@ perky \
   --print-metadata false
 ```
 
-    [████████████████████]  100.0%  362880 / 362880  0.2s  (~ 0.0s remaining)
+    [████████████████████]  100.0%  362880 / 362880  0.0s  (~ 0.0s remaining)
 
     Q W E R T Y U I O P [ ] \
     S L J D K H F G A ; '
@@ -1164,11 +1167,11 @@ perky \
   "records_truncated": false,
   "elapsed_duration": {
     "secs": 0,
-    "nanos": 761500
+    "nanos": 168500
   },
   "efficiency": {
     "secs": 0,
-    "nanos": 761500
+    "nanos": 168500
   },
   "total_unique_records": 1,
   "total_selected_records": 1

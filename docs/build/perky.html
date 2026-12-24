@@ -878,20 +878,23 @@ Rm ↑: 288992871918, 8.110%, 288992871918, 8.110%
 Rr ↓: 417275087248, 11.710%, 417275087248, 11.710%
 Rp ↓: 76112599849, 2.136%, 76112599849, 2.136%
 Rh ↑: 1471995431669, 41.308%, 1471995431669, 41.308%
+TOTALS: 3563505777820, 3563505777820
 
 Bigram summaries:
-Fsb ↓: 29561207813, 1.048%, 76155339763, 1.779%
-Hsb ↓: 223473410253, 7.926%, 449964114055, 10.512%
-Irb ↑: 107185097537, 3.801%, 107185097537, 2.504%
-Lsb ↓: 195655811929, 6.939%, 490785251171, 11.465%
-Orb ↑: 98315980469, 3.487%, 98315980469, 2.297%
-Sfb ↓: 195686888871, 6.940%, 270316925501, 6.315%
+Fsb ↓: 29561207813, 1.075%, 76155339763, 1.809%
+Hsb ↓: 223473410253, 8.129%, 449964114055, 10.688%
+Irb ↑: 107185097537, 3.899%, 107185097537, 2.546%
+Lsb ↓: 195655811929, 7.117%, 490785251171, 11.658%
+Orb ↑: 98315980469, 3.576%, 98315980469, 2.335%
+Sfb ↓: 195686888871, 7.119%, 270316925501, 6.421%
+TOTALS: 2748955989650, 4209833679358
 
 Trigram summaries:
-Alt ↑: 547770117520, 26.108%, 547770117520, 11.662%
-One ↑: 58813867491, 2.803%, 164484663333, 3.502%
-Red ↓: 138042336404, 6.579%, 798736382372, 17.004%
-Rol ↑: 783296865779, 37.333%, 1866401805671, 39.734%</code></pre>
+Alt ↑: 547770117520, 28.921%, 547770117520, 12.191%
+One ↑: 58813867491, 3.105%, 164484663333, 3.661%
+Red ↓: 138042336404, 7.288%, 798736382372, 17.777%
+Rol ↑: 783296865779, 41.357%, 1866401805671, 41.539%
+TOTALS: 1893998506314, 4493113390239</code></pre>
 <h4 id="detail-reports">Detail reports</h4>
 <p>A detail report is a table showing how each individual n‑gram scored within a given metric. The header of the table is the name of the metric and its direction. Each row contains the following columns:</p>
 <ul>
@@ -961,7 +964,7 @@ ZX, 108224, 107185097537, 0.000%, 100.000%, 0.000%, 3.899%, 108224, 107185097537
 <p>While permutations are being scored, Perky prints a progress indicator letting you know how many permutations have been completed, how many remain, the time elapsed, and the estimated time remaining.</p>
 <p>Perky will then output <a href="#metadata">metadata</a> about its run, including the total number of permutations and the elapsed duration.</p>
 <h4 id="examples-6">Examples</h4>
-<p>In our QWERTY example from the <a href="#introduction">Introduction</a> section, the same finger bigram score is 6.315%. Same finger bigrams are generally considered undesirable. Can we reduce this number by making a few changes? Let&#39;s permute the nine letters of the home row (&quot;A&quot;, &quot;S&quot;, &quot;D&quot;, &quot;F&quot;, &quot;G&quot;, &quot;H&quot;, &quot;J&quot;, &quot;K&quot;, and &quot;L&quot;) by assigning them to permutation region 1.</p>
+<p>In our QWERTY example from the <a href="#introduction">Introduction</a> section, the same finger bigram score is 6.421%. Same finger bigrams are generally considered undesirable. Can we reduce this number by making a few changes? Let&#39;s permute the nine letters of the home row (&quot;A&quot;, &quot;S&quot;, &quot;D&quot;, &quot;F&quot;, &quot;G&quot;, &quot;H&quot;, &quot;J&quot;, &quot;K&quot;, and &quot;L&quot;) by assigning them to permutation region 1.</p>
 <p><a href="../../examples/docs/example-permuting.kt.json">example-permuting.kt.json</a>:</p>
 <div class="sourceCode" id="cb22"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;data&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
@@ -979,9 +982,9 @@ ZX, 108224, 107185097537, 0.000%, 100.000%, 0.000%, 3.899%, 108224, 107185097537
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-1</span> <span class="st">&quot;ASDFGHJKL&quot;</span> <span class="dt">\</span></span>
 <span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">-m</span> sfb <span class="dt">\</span></span>
 <span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">-w</span> effort</span></code></pre></div>
-<p>Perky will permute all 362,880, and in this case it has found a single record better than all others, one that reduces same finger bigrams from 6.315% to 4.590%.</p>
+<p>Perky will permute all 362,880, and in this case it has found a single record better than all others, one that reduces same finger bigrams from 6.421% to 4.667%.</p>
 <p>On the test machine, this permutation finished so quickly that it wasn&#39;t able to reach its top speed (which often can be lower than 10ns/permutation).</p>
-<pre><code>[████████████████████]  100.0%  362880 / 362880  0.2s  (~ 0.0s remaining)
+<pre><code>[████████████████████]  100.0%  362880 / 362880  0.0s  (~ 0.0s remaining)
 
 layout table fpath:         &quot;examples/docs/example.lt.json&quot;
 key table fpath:            &quot;examples/docs/example-permuting.kt.json&quot;
@@ -1005,8 +1008,8 @@ total permutations:         362880
 permutations truncated:     false
 total records:              1
 records truncated:          false
-elapsed duration:           207.337334ms
-efficiency:                 571ns / permutation
+elapsed duration:           23.628375ms
+efficiency:                 65ns / permutation
 total unique records:       1
 total selected records:     1
 
@@ -1292,7 +1295,7 @@ TOTALS: 1893998506314, 4307952135713</code></pre>
 <span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">-m</span> sfb <span class="dt">\</span></span>
 <span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">-w</span> effort <span class="dt">\</span></span>
 <span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">--print-metadata</span> false</span></code></pre></div>
-<pre><code>[████████████████████]  100.0%  362880 / 362880  0.2s  (~ 0.0s remaining)
+<pre><code>[████████████████████]  100.0%  362880 / 362880  0.0s  (~ 0.0s remaining)
 
 Q W E R T Y U I O P [ ] \
 S L J D K H F G A ; &#39;
@@ -1398,11 +1401,11 @@ TOTALS: 1893998506314, 4493113390239</code></pre>
 <span id="cb30-23"><a href="#cb30-23" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;records_truncated&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
 <span id="cb30-24"><a href="#cb30-24" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;elapsed_duration&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
 <span id="cb30-25"><a href="#cb30-25" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;secs&quot;</span><span class="fu">:</span> <span class="dv">0</span><span class="fu">,</span></span>
-<span id="cb30-26"><a href="#cb30-26" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;nanos&quot;</span><span class="fu">:</span> <span class="dv">761500</span></span>
+<span id="cb30-26"><a href="#cb30-26" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;nanos&quot;</span><span class="fu">:</span> <span class="dv">168500</span></span>
 <span id="cb30-27"><a href="#cb30-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
 <span id="cb30-28"><a href="#cb30-28" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;efficiency&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
 <span id="cb30-29"><a href="#cb30-29" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;secs&quot;</span><span class="fu">:</span> <span class="dv">0</span><span class="fu">,</span></span>
-<span id="cb30-30"><a href="#cb30-30" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;nanos&quot;</span><span class="fu">:</span> <span class="dv">761500</span></span>
+<span id="cb30-30"><a href="#cb30-30" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;nanos&quot;</span><span class="fu">:</span> <span class="dv">168500</span></span>
 <span id="cb30-31"><a href="#cb30-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
 <span id="cb30-32"><a href="#cb30-32" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;total_unique_records&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
 <span id="cb30-33"><a href="#cb30-33" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;total_selected_records&quot;</span><span class="fu">:</span> <span class="dv">1</span></span>
