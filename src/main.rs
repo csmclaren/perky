@@ -40,7 +40,7 @@ use perky::{
         score_tfs_without_details_unsafe, score_ufs, score_ufs_without_details_unsafe,
     },
     ui::{self, styles::WriteStyled},
-    util::{math::factorial, signals::ignore_sigpipe, strings::unescape, threads::throttle},
+    util::{signals::ignore_sigpipe, strings::unescape, threads::throttle},
     weights,
     writers::{write_progress, write_records_json, write_records_text},
 };
@@ -695,8 +695,14 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     let key_table_matrix = key_table.to_byte_matrix();
 
-    let possible_permutations =
-        factorial(length1 as u64) * factorial(length2 as u64) * factorial(length3 as u64);
+    let possible_permutations = [length1, length2, length3]
+        .into_iter()
+        .flat_map(|length| 1..=length as u64)
+        .try_fold(1, u64::checked_mul)
+        .ok_or(
+            "There are too many permutations to count. \
+             Provide fewer characters via '-1', '-2', or '-3' (a region can have at most 20)",
+        )?;
 
     let expected_permutations = cmp::min(
         max_permutations_opt.unwrap_or(u64::MAX),
