@@ -625,7 +625,7 @@ For example, to score against `hsb` (Half scissor bigrams), specify `--metric hs
 
 #### Goal
 
-When permuting, Perky scores the specified [metric](#metrics) by its direction, with the goal of finding the key tables generally considered better for that metric. To explicitly choose the goal for the metric, specify `--goal <GOAL>` (or `-g <GOAL>`), where `<GOAL>` is `max` or `min`. In this way, you can choose to find key tables generally considered _worse_ for that metric.
+When permuting, Perky scores the specified [metric](#metrics) by its direction, with the goal of finding the key tables generally considered better for that metric. These are the ones with the highest scores if the direction is "↑" and the lowest scores if the direction is "↓". To explicitly choose the goal for the metric, specify `--goal <GOAL>` (or `-g <GOAL>`), where `<GOAL>` is `max` or `min`. In this way, you can choose to find key tables generally considered _worse_ for that metric.
 
 For example, one can score against `fsb` (Full scissor bigrams) to find the worst performing key tables by specifying `--metric fsb` and `--goal max`.
 

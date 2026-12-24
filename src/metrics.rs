@@ -396,6 +396,15 @@ impl Metric {
     pub fn get_variables() -> HashSet<String> {
         VARIANTS.iter().map(|&s| s.to_lowercase()).collect()
     }
+
+    pub fn goal(self) -> Goal {
+        use Metric::*;
+        match self {
+            Unigram(metric) => metric.goal(),
+            Bigram(metric) => metric.goal(),
+            Trigram(metric) => metric.goal(),
+        }
+    }
 }
 
 impl Display for Metric {

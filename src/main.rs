@@ -468,9 +468,9 @@ fn run() -> Result<(), Box<dyn Error>> {
 
     // Argument parsing (scoring)
 
-    let goal = goals::Goal::from(&cli.goal.unwrap_or(Goal::Min));
-
     let metric = metrics::Metric::from(&cli.metric);
+
+    let goal = cli.goal.as_ref().map_or(metric.goal(), goals::Goal::from);
 
     let tolerance = cli.tolerance;
 
