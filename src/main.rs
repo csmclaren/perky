@@ -3,7 +3,7 @@ use std::{
     collections::{BTreeMap, HashSet},
     env,
     error::Error,
-    io::Write,
+    io::{self, Write},
     iter,
     ops::RangeInclusive,
     path::{Path, PathBuf},
@@ -662,8 +662,8 @@ fn run() -> Result<(), Box<dyn Error>> {
 
     // Permuting (setup)
 
-    let stderr = BufferedStandardStream::stderr(style_policy.color_choice());
-    let mut stdout = BufferedStandardStream::stdout(style_policy.color_choice());
+    let stderr = BufferedStandardStream::stderr(style_policy.color_choice(&io::stderr()));
+    let mut stdout = BufferedStandardStream::stdout(style_policy.color_choice(&io::stdout()));
 
     layout_table.mask(|r, c, _digit| key_table.0[r][c].is_some());
 

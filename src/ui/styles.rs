@@ -1,4 +1,4 @@
-use std::io;
+use std::io::{self, IsTerminal};
 
 use termcolor::{ColorChoice, WriteColor};
 
@@ -13,10 +13,10 @@ pub enum StylePolicy {
 }
 
 impl StylePolicy {
-    pub fn color_choice(&self) -> ColorChoice {
+    pub fn color_choice(&self, stream: &impl IsTerminal) -> ColorChoice {
         use StylePolicy::*;
         match self {
-            Auto if atty::is(atty::Stream::Stdout) => ColorChoice::Auto,
+            Auto if stream.is_terminal() => ColorChoice::Auto,
             On => ColorChoice::Always,
             _ => ColorChoice::Never,
         }
