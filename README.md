@@ -46,3 +46,7 @@ This project was written and copyrighted in 2025 by Chris McLaren ([@csmclaren](
 ## License
 
 Unless otherwise noted, all files in this project are licensed under the [MIT License](https://choosealicense.com/licenses/mit/). See the [LICENSE](LICENSE.txt) file for details.
+
+The n‑gram tables in `resources/charfreq-dfko/` are derived from the dataset of [Observations on Typing from 136 Million Keystrokes](https://userinterfaces.aalto.fi/136Mkeystrokes/) (Dhakal, Feit, Kristensson, and Oulasvirta, 2018) and are not covered by the MIT License. The authors of the study license the dataset under these terms: "You are free to use this data for non-commercial use in your own research or projects with attribution to the authors."
+
+The n‑gram tables in `resources/charfreq-google/` are derived from [Peter Norvig's analysis](https://norvig.com/mayzner.html) of the Google Books N-Grams and are not covered by the MIT License. Google licenses the N-Grams under the [Creative Commons Attribution 3.0 Unported License](https://creativecommons.org/licenses/by/3.0/).
