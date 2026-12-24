@@ -1,10 +1,8 @@
 use std::{
     array, cmp,
     collections::{BTreeMap, HashSet},
-    env,
     error::Error,
     io::{self, Write},
-    iter,
     ops::RangeInclusive,
     path::{Path, PathBuf},
     process::ExitCode,
@@ -12,7 +10,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use clap::{ArgAction, Parser, ValueEnum};
+use clap::{ArgAction, ArgMatches, CommandFactory, FromArgMatches, Parser, ValueEnum};
 
 use rayon::ThreadPoolBuilder;
 
@@ -342,30 +340,25 @@ map_metrics! {
 
 // SortRule
 
-fn parse_sort_rules() -> Result<Vec<metrics::SortRule>, Box<dyn Error>> {
+fn collect_sort_rules(matches: &ArgMatches) -> Vec<metrics::SortRule> {
+    use metrics::SortDirection::*;
     let mut result = Vec::new();
-    let mut arguments: Box<dyn Iterator<Item = String>> = Box::new(env::args().skip(1));
-    while let Some(argument) = arguments.next() {
-        let sort_direction = if argument == "--sort-asc" {
-            metrics::SortDirection::Ascending
-        } else if argument == "--sort-desc" {
-            metrics::SortDirection::Descending
-        } else {
-            continue;
-        };
-        while let Some(next_argument) = arguments.next() {
-            if next_argument.starts_with("--") {
-                arguments = Box::new(iter::once(next_argument).chain(arguments));
-                break;
-            }
-            let metric = metrics::Metric::from(&Metric::from_str(&next_argument, true)?);
-            result.push(metrics::SortRule {
-                metric,
-                sort_direction,
-            });
+    for (id, sort_direction) in [("sort_asc", Ascending), ("sort_desc", Descending)] {
+        let indices = matches.indices_of(id).into_iter().flatten();
+        let metrics = matches.get_many::<Metric>(id).into_iter().flatten();
+        for (index, metric) in indices.zip(metrics) {
+            let metric = metrics::Metric::from(metric);
+            result.push((
+                index,
+                metrics::SortRule {
+                    metric,
+                    sort_direction,
+                },
+            ));
         }
     }
-    Ok(result)
+    result.sort_by_key(|(index, _)| *index);
+    result.into_iter().map(|(_, sort_rule)| sort_rule).collect()
 }
 
 // StylePolicy
@@ -414,7 +407,8 @@ impl From<&Weight> for weights::Weight {
 fn run() -> Result<(), Box<dyn Error>> {
     // Argument parsing
 
-    let cli = Cli::parse();
+    let matches = Cli::command().get_matches();
+    let cli = Cli::from_arg_matches(&matches)?;
 
     // Argument parsing (files)
 
@@ -620,7 +614,7 @@ fn run() -> Result<(), Box<dyn Error>> {
 
     // Argument parsing (sorting)
 
-    let sort_rules = parse_sort_rules()?;
+    let sort_rules = collect_sort_rules(&matches);
 
     let (
         _unigram_metrics_required_for_sorting,
