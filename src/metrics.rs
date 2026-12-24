@@ -356,7 +356,8 @@ impl TrigramMetric {
         use Goal::*;
         use TrigramMetric::*;
         match self {
-            Alt | One | Red | Rol => Min,
+            Alt | One | Rol => Max,
+            Red => Min,
         }
     }
 }

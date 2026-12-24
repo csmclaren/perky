@@ -230,10 +230,10 @@ Given the above example files and no further arguments, Perky will produce the f
     TOTALS: 2748955989650, 4209833679358
 
     Trigram summaries:
-    Alt ↓: 547770117520, 28.921%, 547770117520, 12.191%
-    One ↓: 58813867491, 3.105%, 164484663333, 3.661%
+    Alt ↑: 547770117520, 28.921%, 547770117520, 12.191%
+    One ↑: 58813867491, 3.105%, 164484663333, 3.661%
     Red ↓: 138042336404, 7.288%, 798736382372, 17.777%
-    Rol ↓: 783296865779, 41.357%, 1866401805671, 41.539%
+    Rol ↑: 783296865779, 41.357%, 1866401805671, 41.539%
     TOTALS: 1893998506314, 4493113390239
 
 > Note: Output shown herein is rendered without colour. When run in a terminal, Perky automatically uses colour and text effects for improved readability, unless piped into another command or explicitly disabled.
@@ -527,10 +527,10 @@ Each of these metrics are self-explanatory from the description: they measure th
 
 | Metric | Direction | Description         |
 |--------|:---------:|---------------------|
-| Alt    |     ↓     | Alternating trigram |
-| One    |     ↓     | One handed trigram  |
+| Alt    |     ↑     | Alternating trigram |
+| One    |     ↑     | One handed trigram  |
 | Red    |     ↓     | Redirect trigram    |
-| Rol    |     ↓     | Roll trigram        |
+| Rol    |     ↑     | Roll trigram        |
 
 ###### Alt - Alternating Trigram
 
@@ -606,10 +606,10 @@ Here is the summary report from the example in the [Introduction](#introduction)
     Sfb ↓: 195686888871, 6.940%, 270316925501, 6.315%
 
     Trigram summaries:
-    Alt ↓: 547770117520, 26.108%, 547770117520, 11.662%
-    One ↓: 58813867491, 2.803%, 164484663333, 3.502%
+    Alt ↑: 547770117520, 26.108%, 547770117520, 11.662%
+    One ↑: 58813867491, 2.803%, 164484663333, 3.502%
     Red ↓: 138042336404, 6.579%, 798736382372, 17.004%
-    Rol ↓: 783296865779, 37.333%, 1866401805671, 39.734%
+    Rol ↑: 783296865779, 37.333%, 1866401805671, 39.734%
 
 #### Detail reports
 
@@ -803,10 +803,10 @@ On the test machine, this permutation finished so quickly that it wasn't able to
     TOTALS: 2748955989650, 4240671685029
 
     Trigram summaries:
-    Alt ↓: 543584137693, 28.700%, 543584137693, 12.618%
-    One ↓: 57629888036, 3.043%, 170482717331, 3.957%
+    Alt ↑: 543584137693, 28.700%, 543584137693, 12.618%
+    One ↑: 57629888036, 3.043%, 170482717331, 3.957%
     Red ↓: 99165522192, 5.236%, 531069391569, 12.328%
-    Rol ↓: 877169028524, 46.313%, 2007502245228, 46.600%
+    Rol ↑: 877169028524, 46.313%, 2007502245228, 46.600%
     TOTALS: 1893998506314, 4307952135713
 
 #### Parallelization
@@ -1069,10 +1069,10 @@ perky \
     TOTALS: 2748955989650, 4240671685029
 
     Trigram summaries:
-    Alt ↓: 543584137693, 28.700%, 543584137693, 12.618%
-    One ↓: 57629888036, 3.043%, 170482717331, 3.957%
+    Alt ↑: 543584137693, 28.700%, 543584137693, 12.618%
+    One ↑: 57629888036, 3.043%, 170482717331, 3.957%
     Red ↓: 99165522192, 5.236%, 531069391569, 12.328%
-    Rol ↓: 877169028524, 46.313%, 2007502245228, 46.600%
+    Rol ↑: 877169028524, 46.313%, 2007502245228, 46.600%
     TOTALS: 1893998506314, 4307952135713
 
 Using the example from the [Introduction](#introduction) section but specifying `--print-perc false`:
@@ -1113,10 +1113,10 @@ perky \
     TOTALS: 2748955989650, 4209833679358
 
     Trigram summaries:
-    Alt ↓: 547770117520, 547770117520
-    One ↓: 58813867491, 164484663333
+    Alt ↑: 547770117520, 547770117520
+    One ↑: 58813867491, 164484663333
     Red ↓: 138042336404, 798736382372
-    Rol ↓: 783296865779, 1866401805671
+    Rol ↑: 783296865779, 1866401805671
     TOTALS: 1893998506314, 4493113390239
 
 Using the example in the [Introduction](#introduction) section but with `--format json` and `--print-metadata true`:

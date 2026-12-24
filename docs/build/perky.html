@@ -479,10 +479,10 @@ Sfb ↓: 195686888871, 7.119%, 270316925501, 6.421%
 TOTALS: 2748955989650, 4209833679358
 
 Trigram summaries:
-Alt ↓: 547770117520, 28.921%, 547770117520, 12.191%
-One ↓: 58813867491, 3.105%, 164484663333, 3.661%
+Alt ↑: 547770117520, 28.921%, 547770117520, 12.191%
+One ↑: 58813867491, 3.105%, 164484663333, 3.661%
 Red ↓: 138042336404, 7.288%, 798736382372, 17.777%
-Rol ↓: 783296865779, 41.357%, 1866401805671, 41.539%
+Rol ↑: 783296865779, 41.357%, 1866401805671, 41.539%
 TOTALS: 1893998506314, 4493113390239</code></pre>
 <blockquote>
 <p>Note: Output shown herein is rendered without colour. When run in a terminal, Perky automatically uses colour and text effects for improved readability, unless piped into another command or explicitly disabled.</p>
@@ -795,12 +795,12 @@ ING 21289988294</code></pre>
 <tbody>
 <tr>
 <td>Alt</td>
-<td style="text-align: center;">↓</td>
+<td style="text-align: center;">↑</td>
 <td>Alternating trigram</td>
 </tr>
 <tr>
 <td>One</td>
-<td style="text-align: center;">↓</td>
+<td style="text-align: center;">↑</td>
 <td>One handed trigram</td>
 </tr>
 <tr>
@@ -810,7 +810,7 @@ ING 21289988294</code></pre>
 </tr>
 <tr>
 <td>Rol</td>
-<td style="text-align: center;">↓</td>
+<td style="text-align: center;">↑</td>
 <td>Roll trigram</td>
 </tr>
 </tbody>
@@ -883,10 +883,10 @@ Orb ↑: 98315980469, 3.487%, 98315980469, 2.297%
 Sfb ↓: 195686888871, 6.940%, 270316925501, 6.315%
 
 Trigram summaries:
-Alt ↓: 547770117520, 26.108%, 547770117520, 11.662%
-One ↓: 58813867491, 2.803%, 164484663333, 3.502%
+Alt ↑: 547770117520, 26.108%, 547770117520, 11.662%
+One ↑: 58813867491, 2.803%, 164484663333, 3.502%
 Red ↓: 138042336404, 6.579%, 798736382372, 17.004%
-Rol ↓: 783296865779, 37.333%, 1866401805671, 39.734%</code></pre>
+Rol ↑: 783296865779, 37.333%, 1866401805671, 39.734%</code></pre>
 <h4 id="detail-reports">Detail reports</h4>
 <p>A detail report is table showing how each individual n‑gram scored within a given metric. The header of the table is the name of the metric and its direction. Each row contains the following columns:</p>
 <ul>
@@ -1034,10 +1034,10 @@ Sfb ↓: 125722436580, 4.573%, 197912380083, 4.667%
 TOTALS: 2748955989650, 4240671685029
 
 Trigram summaries:
-Alt ↓: 543584137693, 28.700%, 543584137693, 12.618%
-One ↓: 57629888036, 3.043%, 170482717331, 3.957%
+Alt ↑: 543584137693, 28.700%, 543584137693, 12.618%
+One ↑: 57629888036, 3.043%, 170482717331, 3.957%
 Red ↓: 99165522192, 5.236%, 531069391569, 12.328%
-Rol ↓: 877169028524, 46.313%, 2007502245228, 46.600%
+Rol ↑: 877169028524, 46.313%, 2007502245228, 46.600%
 TOTALS: 1893998506314, 4307952135713</code></pre>
 <h4 id="parallelization">Parallelization</h4>
 <p>Permutation is computationally expensive: even small regions can result in billions of combinations.</p>
@@ -1316,10 +1316,10 @@ Sfb ↓: 125722436580, 4.573%, 197912380083, 4.667%
 TOTALS: 2748955989650, 4240671685029
 
 Trigram summaries:
-Alt ↓: 543584137693, 28.700%, 543584137693, 12.618%
-One ↓: 57629888036, 3.043%, 170482717331, 3.957%
+Alt ↑: 543584137693, 28.700%, 543584137693, 12.618%
+One ↑: 57629888036, 3.043%, 170482717331, 3.957%
 Red ↓: 99165522192, 5.236%, 531069391569, 12.328%
-Rol ↓: 877169028524, 46.313%, 2007502245228, 46.600%
+Rol ↑: 877169028524, 46.313%, 2007502245228, 46.600%
 TOTALS: 1893998506314, 4307952135713</code></pre>
 <p>Using the example from the <a href="#introduction">Introduction</a> section but specifying <code>--print-perc false</code>:</p>
 <div class="sourceCode" id="cb27"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="ex">perky</span> <span class="dt">\</span></span>
@@ -1355,10 +1355,10 @@ Sfb ↓: 195686888871, 270316925501
 TOTALS: 2748955989650, 4209833679358
 
 Trigram summaries:
-Alt ↓: 547770117520, 547770117520
-One ↓: 58813867491, 164484663333
+Alt ↑: 547770117520, 547770117520
+One ↑: 58813867491, 164484663333
 Red ↓: 138042336404, 798736382372
-Rol ↓: 783296865779, 1866401805671
+Rol ↑: 783296865779, 1866401805671
 TOTALS: 1893998506314, 4493113390239</code></pre>
 <p>Using the example in the <a href="#introduction">Introduction</a> section but with <code>--format json</code> and <code>--print-metadata true</code>:</p>
 <div class="sourceCode" id="cb29"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="ex">perky</span> <span class="dt">\</span></span>
