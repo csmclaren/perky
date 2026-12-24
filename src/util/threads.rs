@@ -1,6 +1,5 @@
 use std::{
     sync::{Arc, Mutex},
-    thread::sleep,
     time::{Duration, Instant},
 };
 
@@ -13,16 +12,8 @@ pub fn throttle<F: 'static + FnMut(Args) + Send, Args: 'static + Send>(
         Ok(mut previous_guard) => {
             let now = Instant::now();
             let elapsed_duration = now.duration_since(*previous_guard);
-            if elapsed_duration >= min_duration {
+            if force || elapsed_duration >= min_duration {
                 *previous_guard = now;
-                function(args);
-                true
-            } else if force {
-                let wait_time = min_duration - elapsed_duration;
-                if wait_time > Duration::ZERO {
-                    sleep(wait_time);
-                }
-                *previous_guard = now + wait_time;
                 function(args);
                 true
             } else {
