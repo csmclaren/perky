@@ -541,7 +541,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
 
     let len_1s = coordinates1.len();
-    if len_1s >= 1 {
+    if len_1s >= 1 || length1 >= 1 {
         if length1 == 0 {
             if !PERMIT_PARTIAL_PERMUTATIONS {
                 Err(format!(
@@ -561,7 +561,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
 
     let len_2s = coordinates2.len();
-    if len_2s >= 1 {
+    if len_2s >= 1 || length2 >= 1 {
         if length2 == 0 {
             if !PERMIT_PARTIAL_PERMUTATIONS {
                 Err(format!(
@@ -581,7 +581,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
 
     let len_3s = coordinates3.len();
-    if len_3s >= 1 {
+    if len_3s >= 1 || length3 >= 1 {
         if length3 == 0 {
             if !PERMIT_PARTIAL_PERMUTATIONS {
                 Err(format!(
