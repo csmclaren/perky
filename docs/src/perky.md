@@ -1230,7 +1230,7 @@ perky \
 
 ## Author and copyright
 
-This project was written and copyrighted in 2025 by Chris McLaren ([@csmclaren](https://www.github.com/csmclaren)).
+This project was written and copyrighted in 2025-2026 by Chris McLaren ([@csmclaren](https://github.com/csmclaren)).
 
 ## License
 
