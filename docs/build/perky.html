@@ -404,19 +404,19 @@ padding: 0;
 <ol type="1">
 <li><p>Install the binary to your Cargo bin directory (typically <code>$HOME/.cargo/bin</code>):</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cargo</span> install perky</span></code></pre></div></li>
-<li><p>(Optional) Test that the installation was successful by running Perky (from the directory containing the binary) with the <code>--help</code> argument.</p>
+<li><p>(Optional) Test that the installation was successful by running Perky (from the directory containing the binary) with the <code>--help</code> argument:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">perky</span> <span class="at">--help</span></span></code></pre></div></li>
 </ol></li>
 <li><p>To install the binary from source, follow these steps:</p>
 <ol type="1">
-<li><p>Clone the <a href="https://github.com/csmclaren/perky">official repository</a> from GitHub</p>
+<li><p>Clone the <a href="https://github.com/csmclaren/perky">official repository</a> from GitHub:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/csmclaren/perky.git</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> perky</span></code></pre></div></li>
 <li><p>Build the binary, which will be placed in your target directory (typically <code>target/release/perky</code>):</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cargo</span> build <span class="at">--release</span></span></code></pre></div></li>
 <li><p>(Optional) Copy the binary to your Cargo bin directory (typically <code>$HOME/.cargo/bin</code>):</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> target/release/perky ~/.cargo/bin/</span></code></pre></div></li>
-<li><p>(Optional) Test that the installation was successful by running Perky (from the directory containing the binary) with the <code>--help</code> argument.</p>
+<li><p>(Optional) Test that the installation was successful by running Perky (from the directory containing the binary) with the <code>--help</code> argument:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">perky</span> <span class="at">--help</span></span></code></pre></div></li>
 </ol></li>
 </ul>
@@ -503,7 +503,7 @@ TOTALS: 1893998506314, 4493113390239</code></pre>
 </ul>
 <p><code>version</code> must be 1.</p>
 <h4 id="examples">Examples</h4>
-<p>This example describes the digit assignments for the central part of a ANSI or ISO keyboard layout:</p>
+<p>This example describes the digit assignments for the central part of an ANSI or ISO keyboard layout:</p>
 <p><a href="../../examples/docs/example.lt.json">example.lt.json</a></p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;data&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
@@ -536,7 +536,7 @@ TOTALS: 1893998506314, 4493113390239</code></pre>
 <li><p>The size of the matrix is 16 columns by 8 rows. Any row may contain fewer than 16 columns, in which case the trailing cells of that row are treated as if they contained <code>null</code>. Any table may contain fewer than 8 rows, in which case all cells of the trailing rows of that table are treated as if they contained <code>null</code>.</p></li>
 </ul>
 <p><code>version</code> must be 1.</p>
-<p>Perky expects the layout table and key table to have matching structures; that is, if a cell in the layout table defines a digit, the corresponding cell in the key table must not be null.</p>
+<p>Perky expects the layout table and key table to have matching structures. A key is only scored if its cell is not null in both tables.</p>
 <h4 id="examples-1">Examples</h4>
 <p>This is an example of the central part of an ANSI or ISO keyboard layout in the standard QWERTY configuration:</p>
 <p><a href="../../examples/docs/example-introduction.kt.json">example-introduction.kt.json</a></p>
@@ -570,7 +570,7 @@ TOTALS: 1893998506314, 4493113390239</code></pre>
 <p>An n‑gram table is one or more pairs of n‑grams and the number of times that n‑gram occurred in the corpus.</p>
 <p>Unigram tables show the relative frequency of characters in a corpus. This information can be used, for example, to assign commonly used characters to stronger or more accessible digits.</p>
 <p>Bigram and trigram tables show the relative frequency of sequences of characters in a corpus. This information can be used, for example, to assign commonly used sequences of characters to the most ergonomic movements.</p>
-<p>Perky uses n‑grams tables to analyze how often individual characters and sequences of characters appear in real-world usage. This allows it to score keyboard layouts based on realistic workloads.</p>
+<p>Perky uses n‑gram tables to analyze how often individual characters and sequences of characters appear in real-world usage. This allows it to score keyboard layouts based on realistic workloads.</p>
 <h4 id="default-tables">Default tables</h4>
 <p>By default, Perky uses n‑gram data derived from <a href="https://norvig.com/mayzner.html">Peter Norvig’s analysis of the Google Books corpus</a> and copied from <a href="https://github.com/csmclaren/charfreq-google">charfreq-google</a>. These tables are part of Perky itself, providing a high-quality and standard starting point for most analyses out-of-the-box.</p>
 <h4 id="included-tables">Included tables</h4>
@@ -616,20 +616,20 @@ TOTALS: 1893998506314, 4493113390239</code></pre>
 <p>Note: Characters must be ASCII, and the control characters SOH, STX, and ETX are reserved. All other n‑grams will be ignored.</p>
 </blockquote>
 <h4 id="examples-2">Examples</h4>
-<p>A unigram table containing three 1-grams and their number of occurences in the corpus:</p>
+<p>A unigram table containing three 1-grams and their number of occurrences in the corpus:</p>
 <pre class="tsv"><code>E   445155370175
 T   330535289102
 A   286527429118</code></pre>
-<p>A bigram table containing three 2-grams and their number of occurences in the corpus:</p>
+<p>A bigram table containing three 2-grams and their number of occurrences in the corpus:</p>
 <pre class="tsv"><code>TH  100272945963
 HE  86697336727
 IN  68595215308</code></pre>
-<p>A trigram table containing three 3-grams and their number of occurences in the corpus:</p>
+<p>A trigram table containing three 3-grams and their number of occurrences in the corpus:</p>
 <pre class="tsv"><code>THE 69221160871
 AND 26468697834
 ING 21289988294</code></pre>
 <h3 id="scoring">Scoring</h3>
-<p>Scoring is formalized by set of &quot;metrics&quot;, each of which measure the ergonomic and statistical performance of a keyboard layout against certain quantitative criteria. Given a layout table, a key table, and one or more n‑gram tables, Perky can produce a score for each metric. These scores, represented as numerical values and percentages, can be used to compare, optimize, and iterate on keyboard layouts.</p>
+<p>Scoring is formalized by a set of &quot;metrics&quot;, each of which measures the ergonomic and statistical performance of a keyboard layout against certain quantitative criteria. Given a layout table, a key table, and one or more n‑gram tables, Perky can produce a score for each metric. These scores, represented as numerical values and percentages, can be used to compare, optimize, and iterate on keyboard layouts.</p>
 <h4 id="metrics">Metrics</h4>
 <p>The following tables describe the metrics used by Perky to score a keyboard layout.</p>
 <p>Some metrics reflect effort or strain (for these, lower values are generally considered better), while others measure efficiency (for these, higher values are generally considered better). In the tables below, this is called the direction: &quot;↓&quot; indicates that lower is generally considered better and &quot;↑&quot; indicates that higher is generally considered better.</p>
@@ -705,7 +705,7 @@ ING 21289988294</code></pre>
 </tr>
 </tbody>
 </table>
-<p>Each of these metrics are self-explanatory from the description: they measure the number of occurences of a single character pressed by a particular digit or hand.</p>
+<p>These metrics are self-explanatory from the description: they measure the number of occurrences of a single character pressed by a particular digit or hand.</p>
 <h5 id="bigram-metrics">Bigram metrics</h5>
 <table>
 <thead>
@@ -751,13 +751,13 @@ ING 21289988294</code></pre>
 <h6 id="fsb---full-scissor-bigram">Fsb - Full Scissor Bigram</h6>
 <ul>
 <li>Both keys are pressed by the same hand</li>
-<li>The keys are least <em>one</em> column apart and at least <em>two</em> rows apart from each other</li>
+<li>The keys are at least <em>one</em> column apart and at least <em>two</em> rows apart from each other</li>
 <li>One key is pressed by a middle or ring finger and closer to the bottom of the keyboard than the other key</li>
 </ul>
 <h6 id="hsb---half-scissor-bigram">Hsb - Half Scissor Bigram</h6>
 <ul>
 <li>Both keys are pressed by the same hand</li>
-<li>The keys are least <em>one</em> column apart and exactly <em>one</em> row apart from each other</li>
+<li>The keys are at least <em>one</em> column apart and exactly <em>one</em> row apart from each other</li>
 <li>One key is pressed by a middle or ring finger and closer to the bottom of the keyboard than the other key</li>
 </ul>
 <h6 id="irb---inward-roll-bigram">Irb - Inward Roll Bigram</h6>
@@ -769,7 +769,7 @@ ING 21289988294</code></pre>
 <h6 id="lsb---lateral-stretch-bigram">Lsb - Lateral Stretch Bigram</h6>
 <ul>
 <li>Both keys are pressed by the same hand</li>
-<li>The keys are least <em>two</em> columns apart from each other</li>
+<li>The keys are at least <em>two</em> columns apart from each other</li>
 <li>The keys are pressed by the index and middle fingers, in either order</li>
 </ul>
 <h6 id="orb---outward-roll-bigram">Orb - Outward Roll Bigram</h6>
@@ -841,23 +841,24 @@ ING 21289988294</code></pre>
 <li>All possible 1, 2, or 3 physical key combinations (depending on the type of metric: unigram, bigram, and trigram, respectively) are determined by consulting the layout table.</li>
 <li>These key combinations are filtered to exclude those that do not meet the criteria of the metric.</li>
 <li>For each combination remaining, the key assignments for the keys in the combination are determined by consulting the key table. This determines the n‑gram.</li>
-<li>For each n‑gram, the number of occurences is determined by consulting the appropriate n‑gram table.</li>
-<li>The number of occurences are summed to provide the raw frequency-based score for that metric.</li>
+<li>For each n‑gram, the number of occurrences is determined by consulting the appropriate n‑gram table.</li>
+<li>The numbers of occurrences are summed to provide the raw frequency-based score for that metric.</li>
 <li>The key combinations are also used to produce an effort factor. This is a function of distance between keys in the layout table and is used for weighting key combinations based on the relative physical effort. The raw frequency-based score is multiplied by the effort factor to produce the effort-weighted score.</li>
-<li>Both of the raw frequency-based and effort-weighted scores are then represented as a percentage of the sum of n‑gram occurences and the effort-weighted sum of n‑gram occurences, respectfully.</li>
+<li>Both of the raw frequency-based and effort-weighted scores are then represented as a percentage of the sum of n‑gram occurrences and the effort-weighted sum of n‑gram occurrences, respectively.</li>
 </ul>
 <p>All metrics are deterministic given the same inputs.</p>
 <h4 id="summary-report">Summary report</h4>
-<p>A summary report is table showing the scores for each metric. The scores are grouped by the type of metric - unigram, bigram, and trigram - and the header of each group is <code>Unigram summaries</code>, <code>Bigram summaries</code>, and <code>Trigram summaries</code>, respectively. Each row contains the following columns:</p>
+<p>A summary report is a table showing the scores for each metric. The scores are grouped by the type of metric - unigram, bigram, and trigram - and the header of each group is <code>Unigram summaries</code>, <code>Bigram summaries</code>, and <code>Trigram summaries</code>, respectively. Each row contains the following columns:</p>
 <ul>
 <li>Metric name</li>
 <li>Metric direction</li>
-<li>Sum of occurences of all n‑grams within the metric</li>
+<li>Sum of occurrences of all n‑grams within the metric</li>
 <li>Percentage representation of all n‑grams within the metric</li>
-<li>Sum of occurences of all n‑grams within the metric, effort-weighted</li>
+<li>Sum of occurrences of all n‑grams within the metric, effort-weighted</li>
 <li>Percentage representation of all n‑grams within the metric, effort-weighted</li>
 </ul>
-<p>By default, summary reports are printed (equivalent to <code>--print-summaries true</code>). To suppress summary reports, specify <code>--print-summaries false</code></p>
+<p>The last row of each group, <code>TOTALS</code>, contains the sum of occurrences of all n‑grams that can be typed using the key table, followed by the same sum, effort-weighted.</p>
+<p>By default, summary reports are printed (equivalent to <code>--print-summaries true</code>). To suppress summary reports, specify <code>--print-summaries false</code>.</p>
 <h5 id="examples-3">Examples</h5>
 <p>Here is the summary report from the example in the <a href="#introduction">Introduction</a> section:</p>
 <pre><code>Unigram summaries:
@@ -888,23 +889,23 @@ One ↑: 58813867491, 2.803%, 164484663333, 3.502%
 Red ↓: 138042336404, 6.579%, 798736382372, 17.004%
 Rol ↑: 783296865779, 37.333%, 1866401805671, 39.734%</code></pre>
 <h4 id="detail-reports">Detail reports</h4>
-<p>A detail report is table showing how each individual n‑gram scored within a given metric. The header of the table is the name of the metric and its direction. Each row contains the following columns:</p>
+<p>A detail report is a table showing how each individual n‑gram scored within a given metric. The header of the table is the name of the metric and its direction. Each row contains the following columns:</p>
 <ul>
 <li>N‑gram</li>
-<li>Number of occurences</li>
-<li>Number of occurences, cumulative</li>
+<li>Number of occurrences</li>
+<li>Number of occurrences, cumulative</li>
 <li>Percentage representation within the metric</li>
 <li>Percentage representation within the metric, cumulative</li>
 <li>Percentage representation</li>
 <li>Percentage representation, cumulative</li>
-<li>Number of occurences, effort-weighted</li>
-<li>Number of occurences, effort-weighted and cumulative</li>
+<li>Number of occurrences, effort-weighted</li>
+<li>Number of occurrences, effort-weighted and cumulative</li>
 <li>Percentage representation within the metric, effort-weighted</li>
 <li>Percentage representation within the metric, effort-weighted and cumulative</li>
 <li>Percentage representation, effort-weighted</li>
 <li>Percentage representation, effort-weighted and cumulative</li>
 </ul>
-<p>By default, detail reports are not printed. To print a detail report, specify the <code>--print-details [&lt;METRIC&gt;...]</code> argument. This argument accepts one or more metric names (e.g., <code>li</code>, <code>orb</code>, <code>alt</code>, etc.)</p>
+<p>By default, detail reports are not printed. To print a detail report, specify the <code>--print-details &lt;METRIC&gt;...</code> argument. This argument accepts one or more metric names (e.g., <code>li</code>, <code>orb</code>, <code>alt</code>, etc.)</p>
 <p>Multiple detail reports are printed in the order defined in <a href="#metrics">Metrics</a>. Detail reports are printed before the summary report, if any.</p>
 <h5 id="examples-4">Examples</h5>
 <div class="sourceCode" id="cb20"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">perky</span> <span class="dt">\</span></span>
@@ -935,9 +936,9 @@ ZX, 108224, 107185097537, 0.000%, 100.000%, 0.000%, 3.899%, 108224, 107185097537
 <p>Key tables can include up to three <em>permutation regions</em>. A permutation region is a set of keys that are assigned by permuting every possibility of a particular set of characters. The characters must be provided by the user.</p>
 <p>This process creates a new key table for each permutation. Each key table is then scored against a chosen metric and only key tables with the best scores are retained. This enables an exhaustive search of variations to identify those with the most favourable ergonomic or statistical properties.</p>
 <p>Permutation regions are particularly useful when designing or refining keyboard layouts where some parts are fixed (e.g., numbers or punctuation) and others are open to optimization (e.g., letters).</p>
-<p>To permute region 1, 2, or 3, you must provide on the command line a set of characters for that region using <code>--region1</code> (or <code>-1</code>), <code>--region2</code> (or <code>-2</code>), or <code>--region3</code> (or <code>-3</code>), respectively. The option arguments for each must be a set of characters of the same size as the number of placeholders in that region (a region can not be partially permuted). Characters must be ASCII, and the control characters SOH, STX, and ETX are reserved.</p>
+<p>To permute region 1, 2, or 3, you must provide on the command line a set of characters for that region using <code>--region1</code> (or <code>-1</code>), <code>--region2</code> (or <code>-2</code>), or <code>--region3</code> (or <code>-3</code>), respectively. The option arguments for each must be a set of characters of the same size as the number of placeholders in that region (a region cannot be partially permuted). Characters must be ASCII, and the control characters SOH, STX, and ETX are reserved.</p>
 <p>You can choose to permute all, some, or no regions. A region is only permuted if a set of characters is provided for that region, otherwise it is left unpermuted (with its placeholders intact). This allows you to optimize regions in sequence.</p>
-<p>There is a difference between permuting two or more regions in sequence (running Perky two or more times) vs simultaneously (running Perky once). Permuting a region of size 9 (i.e., 9 placeholders) produces 9! (read as &quot;9 <a href="https://en.wikipedia.org/wiki/Factorial">factorial</a>&quot;) (or 362,880) key tables. Permuting a region of size 5 (i.e., 5 placeholders) produces 5! (or 120) key tables. If the region of size 9 is permuted first, then the best key table is chosen, then the region of size 5 is permuted (on that key table only), the total number of permutations is 9! + 5!, or 362,800 + 120 = 363,000 key tables. If the regions of size 9 and size 5 are permuted simultaneously, however, the total number of permutations is 9! * 5!, or 362,800 * 120 = 43,536,000.</p>
+<p>There is a difference between permuting two or more regions in sequence (running Perky two or more times) vs simultaneously (running Perky once). Permuting a region of size 9 (i.e., 9 placeholders) produces 9! (read as &quot;9 <a href="https://en.wikipedia.org/wiki/Factorial">factorial</a>&quot;) (or 362,880) key tables. Permuting a region of size 5 (i.e., 5 placeholders) produces 5! (or 120) key tables. If the region of size 9 is permuted first, then the best key table is chosen, then the region of size 5 is permuted (on that key table only), the total number of permutations is 9! + 5!, or 362,880 + 120 = 363,000 key tables. If the regions of size 9 and size 5 are permuted simultaneously, however, the total number of permutations is 9! * 5!, or 362,880 * 120 = 43,545,600.</p>
 <p>Simultaneous permutation can take much longer to execute, but unlike sequential permutation it guarantees that the best possible key table will be found. This is because it is possible that a high-scoring but not the best key table from the first region will combine with a permutation in the second region in such a way as to produce a better score overall.</p>
 <h4 id="metric">Metric</h4>
 <p>When permuting, Perky scores every candidate layout according to the specified <a href="#metrics">metric</a>. The default metric is <code>sfb</code> (Same finger bigrams), but any metric can be specified using <code>--metric &lt;METRIC&gt;</code> (or <code>-m &lt;METRIC&gt;</code>).</p>
@@ -946,7 +947,7 @@ ZX, 108224, 107185097537, 0.000%, 100.000%, 0.000%, 3.899%, 108224, 107185097537
 <p>When permuting, Perky scores the specified <a href="#metrics">metric</a> by its direction, with the goal of finding the key tables generally considered better for that metric. These are the ones with the highest scores if the direction is &quot;↑&quot; and the lowest scores if the direction is &quot;↓&quot;. To explicitly choose the goal for the metric, specify <code>--goal &lt;GOAL&gt;</code> (or <code>-g &lt;GOAL&gt;</code>), where <code>&lt;GOAL&gt;</code> is <code>max</code> or <code>min</code>. In this way, you can choose to find key tables generally considered <em>worse</em> for that metric.</p>
 <p>For example, one can score against <code>fsb</code> (Full scissor bigrams) to find the worst performing key tables by specifying <code>--metric fsb</code> and <code>--goal max</code>.</p>
 <h4 id="tolerance">Tolerance</h4>
-<p>By default, only the best records are retained. You can instruct perky to be more flexible about what it retains by specifying a value for <code>--tolerance &lt;TOLERANCE&gt;</code>. <em>TOLERANCE</em> must be a number between 0.0 and 1.0.</p>
+<p>By default, only the best records are retained. You can instruct Perky to be more flexible about what it retains by specifying a value for <code>--tolerance &lt;TOLERANCE&gt;</code>. <em>TOLERANCE</em> must be a number between 0.0 and 1.0.</p>
 <p>To determine the threshold score that must be met for a record to be retained, when maximizing a metric, Perky multiplies the best score by <em>TOLERANCE</em> and, when minimizing a metric, Perky divides the best score by <em>TOLERANCE</em>.</p>
 <h5 id="examples-5">Examples</h5>
 <p>To retain all records within 90% of the best score for the specified metric, specify <code>--tolerance 0.90</code>.</p>
@@ -1121,7 +1122,8 @@ TOTALS: 1893998506314, 4307952135713</code></pre>
 </tbody>
 </table>
 <p>At this rate, to permute all 26 characters of the English alphabet in a single permutation region would require about 128 billion years (and our sun is <a href="https://www.space.com/14732-sun-burns-star-death.html">expected to die</a> in only 5 billion years!).</p>
-<p>It is clear that the practical limit for a permutation region is about 15, and for interactive analysis, about 13.</p>
+<p>It is clear that the practical limit for a permutation region is about 15, and for interactive analysis, about 13. The highest number of permutations that Perky can count is 2^64 - 1.</p>
+<p>To stop after a certain number of permutations, specify <code>--max-permutations &lt;MAX_PERMUTATIONS&gt;</code>. As this leaves the remaining permutations unscored, Perky may not find the best key table.</p>
 <h4 id="truncating">Truncating</h4>
 <p>The permutation process will retain up to 10,000 records at any given time. If there are more, it will retain those with the best scores.</p>
 <blockquote>
@@ -1135,16 +1137,16 @@ TOTALS: 1893998506314, 4307952135713</code></pre>
 <p>After truncation, any duplicate records are discarded. Duplicate records will occur if (and only if) Perky is given a set of possible characters for a permutation region that contains duplicates.</p>
 <h4 id="sorting">Sorting</h4>
 <p>Sorting allows you to order the deduplicated set of records to present them in a consistent and meaningful way.</p>
-<p>Sorting is by raw or effort-weighted percentage, depending on the value of <code>--weight</code>.</p>
+<p>By default, records are sorted by score, from best to worst. If you specify metrics to sort by, sorting is by raw or effort-weighted percentage, depending on the value of <code>--weight</code>.</p>
 <h5 id="syntax">Syntax</h5>
-<p>Specify <code>--sort-asc [&lt;METRIC&gt;...]</code> or <code>--sort-desc [&lt;METRIC&gt;...]</code> to sort by the value of the given metric or metrics in ascending or descending order, respectively.</p>
+<p>Specify <code>--sort-asc &lt;METRIC&gt;...</code> or <code>--sort-desc &lt;METRIC&gt;...</code> to sort by the value of the given metric or metrics in ascending or descending order, respectively.</p>
 <p>You may use each option multiple times and include multiple metrics per argument. Records are sorted based on the argument order.</p>
 <h5 id="examples-9">Examples</h5>
-<p>To sort the records first by the highest-scoring outward roll bigrams and then by the lowest-scoring full scissor bigrams, specify <code>--sort-desc orb --sort-asc fsb</code></p>
+<p>To sort the records first by the highest-scoring outward roll bigrams and then by the lowest-scoring full scissor bigrams, specify <code>--sort-desc orb --sort-asc fsb</code>.</p>
 <h4 id="filtering">Filtering</h4>
 <p>Filtering allows you to narrow the sorted set of records to those that satisfy certain conditions.</p>
 <h5 id="syntax-1">Syntax</h5>
-<p>Specify <code>--filter [&lt;EXPRESSION&gt;...]</code> to narrow records based on a filtering expression.</p>
+<p>Specify <code>--filter &lt;EXPRESSION&gt;</code> to narrow records based on a filtering expression.</p>
 <p>Filtering expressions are written in a mini-language based on standard mathematical operations.</p>
 <p>The filter expression language supports:</p>
 <ul>
@@ -1198,22 +1200,22 @@ TOTALS: 1893998506314, 4307952135713</code></pre>
 </tbody>
 </table>
 <h5 id="examples-10">Examples</h5>
-<p>To retain only those records where the left and right hand efforts are within 5% of even, specify <code>--filter &quot;lh &gt;= 45 &amp;&amp; lh &lt;= 55&quot;</code></p>
+<p>To retain only those records where the left and right hand efforts are within 5% of even, specify <code>--filter &quot;lh &gt;= 45 &amp;&amp; lh &lt;= 55&quot;</code>.</p>
 <h4 id="selecting">Selecting</h4>
 <p>Selection allows you to extract specific records from the filtered set. By default, all records are selected.</p>
 <h5 id="syntax-2">Syntax</h5>
-<p>Specify <code>--max-selections &lt;MAX_SELECTIONS&gt;</code> to limit the records to the first <em>MAX_SELECTIONS</em>. <code>MAX_SELECTIONS</code> must fall within the bounds of the available records.</p>
+<p>Specify <code>--max-selections &lt;MAX_SELECTIONS&gt;</code> to limit the records to the first <em>MAX_SELECTIONS</em>. If there are fewer records, all of them are selected.</p>
 <p>Specify <code>--index &lt;INDEX&gt;</code> to select the record at the <em>INDEX</em>. <code>INDEX</code> must fall within the bounds of the available records. Indices are 0-based, i.e., <code>--index 0</code> selects the first record. Negative indices count from the end, i.e., <code>--index=-1</code> selects the last record.</p>
 <blockquote>
-<p>Note: You should specify negative option arguments using the &quot;=&quot; syntax, such that your shell does not confuse a negative option argument with an option</p>
+<p>Note: You should specify negative option arguments using the &quot;=&quot; syntax, such that your shell does not confuse a negative option argument with an option.</p>
 </blockquote>
 <p>If both <code>--index</code> and <code>--max-selections</code> are used, <code>--max-selections</code> is applied first.</p>
 <h5 id="examples-11">Examples</h5>
 <p>To show only the first record, specify <code>--index 0</code>.</p>
 <p>To show only the first 10 records, specify <code>--max-selections 10</code>.</p>
-<p>To show only the last record of the first 10, specify <code>--max-selections 10 --index=-1</code></p>
+<p>To show only the last record of the first 10, specify <code>--max-selections 10 --index=-1</code>.</p>
 <h3 id="printing">Printing</h3>
-<p>After Perky loads its input files; permutes the key table (if requested); and scores, filters, sorts, and selects its records; it will print:</p>
+<p>After Perky loads its input files; permutes the key table (if requested); and scores, sorts, filters, and selects its records; it will print:</p>
 <ul>
 <li>Metadata (if permuting), followed by;</li>
 <li>Selected records (in sorted order).</li>
@@ -1239,6 +1241,7 @@ TOTALS: 1893998506314, 4307952135713</code></pre>
 <ul>
 <li>goal</li>
 <li>metric</li>
+<li>tolerance</li>
 <li>weight</li>
 </ul></li>
 <li><p>Permutation-specific metadata</p>
@@ -1265,7 +1268,7 @@ TOTALS: 1893998506314, 4307952135713</code></pre>
 <p>For each selected record, Perky will print the following:</p>
 <ul>
 <li>A key table</li>
-<li>Any detail reports requested via <code>--print-details [&lt;METRIC&gt;...]</code>, printed in order by <a href="#metrics">metric</a>, followed by;</li>
+<li>Any detail reports requested via <code>--print-details &lt;METRIC&gt;...</code>, printed in order by <a href="#metrics">metric</a>, followed by;</li>
 <li>A summary report, unless suppressed using <code>--print-summaries false</code></li>
 </ul>
 <p>By default, all scores include both raw and percentage representations (equivalent to <code>--print-perc true</code>). To suppress the percentage representations always, specify <code>--print-perc false</code>.</p>
@@ -1273,7 +1276,7 @@ TOTALS: 1893998506314, 4307952135713</code></pre>
 <p>By default, Perky will output text, which is easy to read. This is equivalent to specifying <code>--format text</code>.</p>
 <p>Perky can also output <a href="https://ecma-international.org/publications-and-standards/standards/ecma-404/">JSON</a>, which is easy to analyze programmatically. For JSON output, specify <code>--format json</code>.</p>
 <p>For the text format, output can be styled using colours and text effects to improve readability by specifying <code>--style &lt;STYLE&gt;</code>. By default, output will be styled when printed to a terminal but not when piped or redirected (equivalent to <code>--style auto</code>). To always style text (including when the output is piped or redirected), specify <code>--style on</code>. To never style text, specify <code>--style off</code>.</p>
-<p>When styles are enabled, key tables will be printed in colour, representing the relative unigram frequency for that key. Bright red indicates the highest frequency and darker, desaturated red represents the frequency.</p>
+<p>When styles are enabled, key tables will be printed in colour, representing the relative unigram frequency for that key. Bright red indicates the highest frequency and darker, desaturated red represents lower frequencies.</p>
 <p>For JSON format, <code>--style &lt;STYLE&gt;</code> is ignored.</p>
 <p>With the exception of the colouring of the key tables in text format, both formats output the same information.</p>
 <h4 id="examples-12">Examples</h4>

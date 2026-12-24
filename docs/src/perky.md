@@ -60,7 +60,7 @@ Then choose one or more of the following options based on the type of installati
      cargo install perky
      ```
 
-  2. (Optional) Test that the installation was successful by running Perky (from the directory containing the binary) with the `--help` argument.
+  2. (Optional) Test that the installation was successful by running Perky (from the directory containing the binary) with the `--help` argument:
 
      ```sh
      perky --help
@@ -68,7 +68,7 @@ Then choose one or more of the following options based on the type of installati
 
 - To install the binary from source, follow these steps:
 
-  1. Clone the [official repository](https://github.com/csmclaren/perky) from GitHub
+  1. Clone the [official repository](https://github.com/csmclaren/perky) from GitHub:
 
      ```sh
      git clone https://github.com/csmclaren/perky.git
@@ -87,7 +87,7 @@ Then choose one or more of the following options based on the type of installati
      cp target/release/perky ~/.cargo/bin/
      ```
 
-  4. (Optional) Test that the installation was successful by running Perky (from the directory containing the binary) with the `--help` argument.
+  4. (Optional) Test that the installation was successful by running Perky (from the directory containing the binary) with the `--help` argument:
 
      ```sh
      perky --help
@@ -204,7 +204,7 @@ Layout tables are JSON objects with the following structure:
 
 #### Examples
 
-This example describes the digit assignments for the central part of a ANSI or ISO keyboard layout:
+This example describes the digit assignments for the central part of an ANSI or ISO keyboard layout:
 
 [example.lt.json](../../examples/docs/example.lt.json)
 
@@ -252,7 +252,7 @@ Key tables are JSON objects with the following structure:
 
 `version` must be 1.
 
-Perky expects the layout table and key table to have matching structures; that is, if a cell in the layout table defines a digit, the corresponding cell in the key table must not be null.
+Perky expects the layout table and key table to have matching structures. A key is only scored if its cell is not null in both tables.
 
 #### Examples
 
@@ -304,7 +304,7 @@ Unigram tables show the relative frequency of characters in a corpus. This infor
 
 Bigram and trigram tables show the relative frequency of sequences of characters in a corpus. This information can be used, for example, to assign commonly used sequences of characters to the most ergonomic movements.
 
-Perky uses n&#8209;grams tables to analyze how often individual characters and sequences of characters appear in real-world usage. This allows it to score keyboard layouts based on realistic workloads.
+Perky uses n&#8209;gram tables to analyze how often individual characters and sequences of characters appear in real-world usage. This allows it to score keyboard layouts based on realistic workloads.
 
 #### Default tables
 
@@ -362,7 +362,7 @@ Each line must contain at least two columns:
 
 #### Examples
 
-A unigram table containing three 1-grams and their number of occurences in the corpus:
+A unigram table containing three 1-grams and their number of occurrences in the corpus:
 
 ```tsv
 E	445155370175
@@ -370,7 +370,7 @@ T	330535289102
 A	286527429118
 ```
 
-A bigram table containing three 2-grams and their number of occurences in the corpus:
+A bigram table containing three 2-grams and their number of occurrences in the corpus:
 
 ```tsv
 TH	100272945963
@@ -378,7 +378,7 @@ HE	86697336727
 IN	68595215308
 ```
 
-A trigram table containing three 3-grams and their number of occurences in the corpus:
+A trigram table containing three 3-grams and their number of occurrences in the corpus:
 
 ```tsv
 THE	69221160871
@@ -388,7 +388,7 @@ ING	21289988294
 
 ### Scoring
 
-Scoring is formalized by set of "metrics", each of which measure the ergonomic and statistical performance of a keyboard layout against certain quantitative criteria. Given a layout table, a key table, and one or more n&#8209;gram tables, Perky can produce a score for each metric. These scores, represented as numerical values and percentages, can be used to compare, optimize, and iterate on keyboard layouts.
+Scoring is formalized by a set of "metrics", each of which measures the ergonomic and statistical performance of a keyboard layout against certain quantitative criteria. Given a layout table, a key table, and one or more n&#8209;gram tables, Perky can produce a score for each metric. These scores, represented as numerical values and percentages, can be used to compare, optimize, and iterate on keyboard layouts.
 
 #### Metrics
 
@@ -413,7 +413,7 @@ Some metrics reflect effort or strain (for these, lower values are generally con
 | Rp     |     ↓     | Right pinky unigram                        |
 | Rh     |     ↑     | Right hand unigram (sum of the above five) |
 
-Each of these metrics are self-explanatory from the description: they measure the number of occurences of a single character pressed by a particular digit or hand.
+These metrics are self-explanatory from the description: they measure the number of occurrences of a single character pressed by a particular digit or hand.
 
 ##### Bigram metrics
 
@@ -429,13 +429,13 @@ Each of these metrics are self-explanatory from the description: they measure th
 ###### Fsb - Full Scissor Bigram
 
 - Both keys are pressed by the same hand
-- The keys are least _one_ column apart and at least _two_ rows apart from each other
+- The keys are at least _one_ column apart and at least _two_ rows apart from each other
 - One key is pressed by a middle or ring finger and closer to the bottom of the keyboard than the other key
 
 ###### Hsb - Half Scissor Bigram
 
 - Both keys are pressed by the same hand
-- The keys are least _one_ column apart and exactly _one_ row apart from each other
+- The keys are at least _one_ column apart and exactly _one_ row apart from each other
 - One key is pressed by a middle or ring finger and closer to the bottom of the keyboard than the other key
 
 ###### Irb - Inward Roll Bigram
@@ -447,7 +447,7 @@ Each of these metrics are self-explanatory from the description: they measure th
 ###### Lsb - Lateral Stretch Bigram
 
 - Both keys are pressed by the same hand
-- The keys are least _two_ columns apart from each other
+- The keys are at least _two_ columns apart from each other
 - The keys are pressed by the index and middle fingers, in either order
 
 ###### Orb - Outward Roll Bigram
@@ -497,25 +497,27 @@ A metric is scored as follows:
 - All possible 1, 2, or 3 physical key combinations (depending on the type of metric: unigram, bigram, and trigram, respectively) are determined by consulting the layout table.
 - These key combinations are filtered to exclude those that do not meet the criteria of the metric.
 - For each combination remaining, the key assignments for the keys in the combination are determined by consulting the key table. This determines the n&#8209;gram.
-- For each n&#8209;gram, the number of occurences is determined by consulting the appropriate n&#8209;gram table.
-- The number of occurences are summed to provide the raw frequency-based score for that metric.
+- For each n&#8209;gram, the number of occurrences is determined by consulting the appropriate n&#8209;gram table.
+- The numbers of occurrences are summed to provide the raw frequency-based score for that metric.
 - The key combinations are also used to produce an effort factor. This is a function of distance between keys in the layout table and is used for weighting key combinations based on the relative physical effort. The raw frequency-based score is multiplied by the effort factor to produce the effort-weighted score.
-- Both of the raw frequency-based and effort-weighted scores are then represented as a percentage of the sum of n&#8209;gram occurences and the effort-weighted sum of n&#8209;gram occurences, respectfully.
+- Both of the raw frequency-based and effort-weighted scores are then represented as a percentage of the sum of n&#8209;gram occurrences and the effort-weighted sum of n&#8209;gram occurrences, respectively.
 
 All metrics are deterministic given the same inputs.
 
 #### Summary report
 
-A summary report is table showing the scores for each metric. The scores are grouped by the type of metric - unigram, bigram, and trigram - and the header of each group is `Unigram summaries`, `Bigram summaries`, and `Trigram summaries`, respectively. Each row contains the following columns:
+A summary report is a table showing the scores for each metric. The scores are grouped by the type of metric - unigram, bigram, and trigram - and the header of each group is `Unigram summaries`, `Bigram summaries`, and `Trigram summaries`, respectively. Each row contains the following columns:
 
 - Metric name
 - Metric direction
-- Sum of occurences of all n&#8209;grams within the metric
+- Sum of occurrences of all n&#8209;grams within the metric
 - Percentage representation of all n&#8209;grams within the metric
-- Sum of occurences of all n&#8209;grams within the metric, effort-weighted
+- Sum of occurrences of all n&#8209;grams within the metric, effort-weighted
 - Percentage representation of all n&#8209;grams within the metric, effort-weighted
 
-By default, summary reports are printed (equivalent to `--print-summaries true`). To suppress summary reports, specify `--print-summaries false`
+The last row of each group, `TOTALS`, contains the sum of occurrences of all n&#8209;grams that can be typed using the key table, followed by the same sum, effort-weighted.
+
+By default, summary reports are printed (equivalent to `--print-summaries true`). To suppress summary reports, specify `--print-summaries false`.
 
 ##### Examples
 
@@ -551,23 +553,23 @@ Here is the summary report from the example in the [Introduction](#introduction)
 
 #### Detail reports
 
-A detail report is table showing how each individual n&#8209;gram scored within a given metric. The header of the table is the name of the metric and its direction. Each row contains the following columns:
+A detail report is a table showing how each individual n&#8209;gram scored within a given metric. The header of the table is the name of the metric and its direction. Each row contains the following columns:
 
 - N&#8209;gram
-- Number of occurences
-- Number of occurences, cumulative
+- Number of occurrences
+- Number of occurrences, cumulative
 - Percentage representation within the metric
 - Percentage representation within the metric, cumulative
 - Percentage representation
 - Percentage representation, cumulative
-- Number of occurences, effort-weighted
-- Number of occurences, effort-weighted and cumulative
+- Number of occurrences, effort-weighted
+- Number of occurrences, effort-weighted and cumulative
 - Percentage representation within the metric, effort-weighted
 - Percentage representation within the metric, effort-weighted and cumulative
 - Percentage representation, effort-weighted
 - Percentage representation, effort-weighted and cumulative
 
-By default, detail reports are not printed. To print a detail report, specify the `--print-details [<METRIC>...]` argument. This argument accepts one or more metric names (e.g., `li`, `orb`, `alt`, etc.)
+By default, detail reports are not printed. To print a detail report, specify the `--print-details <METRIC>...` argument. This argument accepts one or more metric names (e.g., `li`, `orb`, `alt`, etc.)
 
 Multiple detail reports are printed in the order defined in [Metrics](#metrics). Detail reports are printed before the summary report, if any.
 
@@ -609,11 +611,11 @@ This process creates a new key table for each permutation. Each key table is the
 
 Permutation regions are particularly useful when designing or refining keyboard layouts where some parts are fixed (e.g., numbers or punctuation) and others are open to optimization (e.g., letters).
 
-To permute region 1, 2, or 3, you must provide on the command line a set of characters for that region using `--region1` (or `-1`), `--region2` (or `-2`), or `--region3` (or `-3`), respectively. The option arguments for each must be a set of characters of the same size as the number of placeholders in that region (a region can not be partially permuted). Characters must be ASCII, and the control characters SOH, STX, and ETX are reserved.
+To permute region 1, 2, or 3, you must provide on the command line a set of characters for that region using `--region1` (or `-1`), `--region2` (or `-2`), or `--region3` (or `-3`), respectively. The option arguments for each must be a set of characters of the same size as the number of placeholders in that region (a region cannot be partially permuted). Characters must be ASCII, and the control characters SOH, STX, and ETX are reserved.
 
 You can choose to permute all, some, or no regions. A region is only permuted if a set of characters is provided for that region, otherwise it is left unpermuted (with its placeholders intact). This allows you to optimize regions in sequence.
 
-There is a difference between permuting two or more regions in sequence (running Perky two or more times) vs simultaneously (running Perky once). Permuting a region of size 9 (i.e., 9 placeholders) produces 9! (read as "9 [factorial](https://en.wikipedia.org/wiki/Factorial)") (or 362,880) key tables. Permuting a region of size 5 (i.e., 5 placeholders) produces 5! (or 120) key tables. If the region of size 9 is permuted first, then the best key table is chosen, then the region of size 5 is permuted (on that key table only), the total number of permutations is 9! + 5!, or 362,800 + 120 = 363,000 key tables. If the regions of size 9 and size 5 are permuted simultaneously, however, the total number of permutations is 9! \* 5!, or 362,800 \* 120 = 43,536,000.
+There is a difference between permuting two or more regions in sequence (running Perky two or more times) vs simultaneously (running Perky once). Permuting a region of size 9 (i.e., 9 placeholders) produces 9! (read as "9 [factorial](https://en.wikipedia.org/wiki/Factorial)") (or 362,880) key tables. Permuting a region of size 5 (i.e., 5 placeholders) produces 5! (or 120) key tables. If the region of size 9 is permuted first, then the best key table is chosen, then the region of size 5 is permuted (on that key table only), the total number of permutations is 9! + 5!, or 362,880 + 120 = 363,000 key tables. If the regions of size 9 and size 5 are permuted simultaneously, however, the total number of permutations is 9! \* 5!, or 362,880 \* 120 = 43,545,600.
 
 Simultaneous permutation can take much longer to execute, but unlike sequential permutation it guarantees that the best possible key table will be found. This is because it is possible that a high-scoring but not the best key table from the first region will combine with a permutation in the second region in such a way as to produce a better score overall.
 
@@ -631,7 +633,7 @@ For example, one can score against `fsb` (Full scissor bigrams) to find the wors
 
 #### Tolerance
 
-By default, only the best records are retained. You can instruct perky to be more flexible about what it retains by specifying a value for `--tolerance <TOLERANCE>`. _TOLERANCE_ must be a number between 0.0 and 1.0.
+By default, only the best records are retained. You can instruct Perky to be more flexible about what it retains by specifying a value for `--tolerance <TOLERANCE>`. _TOLERANCE_ must be a number between 0.0 and 1.0.
 
 To determine the threshold score that must be met for a record to be retained, when maximizing a metric, Perky multiplies the best score by _TOLERANCE_ and, when minimizing a metric, Perky divides the best score by _TOLERANCE_.
 
@@ -788,7 +790,9 @@ Here are the number of permutations and estimates of the time required (assuming
 
 At this rate, to permute all 26 characters of the English alphabet in a single permutation region would require about 128 billion years (and our sun is [expected to die](https://www.space.com/14732-sun-burns-star-death.html) in only 5 billion years!).
 
-It is clear that the practical limit for a permutation region is about 15, and for interactive analysis, about 13.
+It is clear that the practical limit for a permutation region is about 15, and for interactive analysis, about 13. The highest number of permutations that Perky can count is 2^64 - 1.
+
+To stop after a certain number of permutations, specify `--max-permutations <MAX_PERMUTATIONS>`. As this leaves the remaining permutations unscored, Perky may not find the best key table.
 
 #### Truncating
 
@@ -812,17 +816,17 @@ After truncation, any duplicate records are discarded. Duplicate records will oc
 
 Sorting allows you to order the deduplicated set of records to present them in a consistent and meaningful way.
 
-Sorting is by raw or effort-weighted percentage, depending on the value of `--weight`.
+By default, records are sorted by score, from best to worst. If you specify metrics to sort by, sorting is by raw or effort-weighted percentage, depending on the value of `--weight`.
 
 ##### Syntax
 
-Specify `--sort-asc [<METRIC>...]` or `--sort-desc [<METRIC>...]` to sort by the value of the given metric or metrics in ascending or descending order, respectively.
+Specify `--sort-asc <METRIC>...` or `--sort-desc <METRIC>...` to sort by the value of the given metric or metrics in ascending or descending order, respectively.
 
 You may use each option multiple times and include multiple metrics per argument. Records are sorted based on the argument order.
 
 ##### Examples
 
-To sort the records first by the highest-scoring outward roll bigrams and then by the lowest-scoring full scissor bigrams, specify `--sort-desc orb --sort-asc fsb`
+To sort the records first by the highest-scoring outward roll bigrams and then by the lowest-scoring full scissor bigrams, specify `--sort-desc orb --sort-asc fsb`.
 
 #### Filtering
 
@@ -830,7 +834,7 @@ Filtering allows you to narrow the sorted set of records to those that satisfy c
 
 ##### Syntax
 
-Specify `--filter [<EXPRESSION>...]` to narrow records based on a filtering expression.
+Specify `--filter <EXPRESSION>` to narrow records based on a filtering expression.
 
 Filtering expressions are written in a mini-language based on standard mathematical operations.
 
@@ -862,7 +866,7 @@ You may specify `--filter` multiple times, in which case all must evaluate to tr
 
 ##### Examples
 
-To retain only those records where the left and right hand efforts are within 5% of even, specify `--filter "lh >= 45 && lh <= 55"`
+To retain only those records where the left and right hand efforts are within 5% of even, specify `--filter "lh >= 45 && lh <= 55"`.
 
 #### Selecting
 
@@ -870,11 +874,11 @@ Selection allows you to extract specific records from the filtered set. By defau
 
 ##### Syntax
 
-Specify `--max-selections <MAX_SELECTIONS>` to limit the records to the first _MAX_SELECTIONS_. `MAX_SELECTIONS` must fall within the bounds of the available records.
+Specify `--max-selections <MAX_SELECTIONS>` to limit the records to the first _MAX_SELECTIONS_. If there are fewer records, all of them are selected.
 
 Specify `--index <INDEX>` to select the record at the _INDEX_. `INDEX` must fall within the bounds of the available records. Indices are 0-based, i.e., `--index 0` selects the first record. Negative indices count from the end, i.e., `--index=-1` selects the last record.
 
-> Note: You should specify negative option arguments using the "=" syntax, such that your shell does not confuse a negative option argument with an option
+> Note: You should specify negative option arguments using the "=" syntax, such that your shell does not confuse a negative option argument with an option.
 
 If both `--index` and `--max-selections` are used, `--max-selections` is applied first.
 
@@ -884,11 +888,11 @@ To show only the first record, specify `--index 0`.
 
 To show only the first 10 records, specify `--max-selections 10`.
 
-To show only the last record of the first 10, specify `--max-selections 10 --index=-1`
+To show only the last record of the first 10, specify `--max-selections 10 --index=-1`.
 
 ### Printing
 
-After Perky loads its input files; permutes the key table (if requested); and scores, filters, sorts, and selects its records; it will print:
+After Perky loads its input files; permutes the key table (if requested); and scores, sorts, filters, and selects its records; it will print:
 
 - Metadata (if permuting), followed by;
 - Selected records (in sorted order).
@@ -912,6 +916,7 @@ If permuting, Perky will print the following metadata:
 - Scoring options
   - goal
   - metric
+  - tolerance
   - weight
 
 - Permutation-specific metadata
@@ -939,7 +944,7 @@ To force printing the metadata (even when not permuting), specify `--print-metad
 For each selected record, Perky will print the following:
 
 - A key table
-- Any detail reports requested via `--print-details [<METRIC>...]`, printed in order by [metric](#metrics), followed by;
+- Any detail reports requested via `--print-details <METRIC>...`, printed in order by [metric](#metrics), followed by;
 - A summary report, unless suppressed using `--print-summaries false`
 
 By default, all scores include both raw and percentage representations (equivalent to `--print-perc true`). To suppress the percentage representations always, specify `--print-perc false`.
@@ -952,7 +957,7 @@ Perky can also output [JSON](https://ecma-international.org/publications-and-sta
 
 For the text format, output can be styled using colours and text effects to improve readability by specifying `--style <STYLE>`. By default, output will be styled when printed to a terminal but not when piped or redirected (equivalent to `--style auto`). To always style text (including when the output is piped or redirected), specify `--style on`. To never style text, specify `--style off`.
 
-When styles are enabled, key tables will be printed in colour, representing the relative unigram frequency for that key. Bright red indicates the highest frequency and darker, desaturated red represents the frequency.
+When styles are enabled, key tables will be printed in colour, representing the relative unigram frequency for that key. Bright red indicates the highest frequency and darker, desaturated red represents lower frequencies.
 
 For JSON format, `--style <STYLE>` is ignored.
 
