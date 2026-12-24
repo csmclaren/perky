@@ -49,25 +49,6 @@ pub fn factorial(n: u64) -> u64 {
     (1..=n).product()
 }
 
-pub fn index_to_permutation<T: Copy>(mut index: u64, input: &[T]) -> Vec<T> {
-    let input_length = input.len();
-    debug_assert!(
-        index < factorial(input_length as u64),
-        "index {} out of bounds for {}-length permutation",
-        index,
-        input_length
-    );
-    let mut available = input.to_vec();
-    let mut output = Vec::with_capacity(available.len());
-    for i in (1..=available.len()).rev() {
-        let f = factorial(i as u64 - 1);
-        let pos = (index / f) as usize;
-        index %= f;
-        output.push(available.remove(pos));
-    }
-    output
-}
-
 pub fn index_to_permutation_in_place<const N: usize, T: Copy + Default>(
     mut index: u64,
     input: &[T],
